@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leedsillion: the daily Leeds quiz</title>
+<meta name="description" content="Play Leedsillion, the free daily Leeds quiz. 7 questions, 25 seconds each, and the rarer your answer, the more points you score.">
+<link rel="canonical" href="https://leedsillion.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leedsillion">
+<meta property="og:title" content="Leedsillion: the daily Leeds quiz">
+<meta property="og:description" content="Play Leedsillion, the free daily Leeds quiz. 7 questions, 25 seconds each, and the rarer your answer, the more points you score.">
+<meta property="og:url" content="https://leedsillion.github.io/">
+<meta property="og:image" content="https://leedsillion.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4b2468">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Leedsillion","alternateName":["Leedsilion","Leeds quiz"],"url":"https://leedsillion.github.io/"}</script>
+<meta name="claude:search" content="Leedsillion is a daily trivia game about Leeds. Players get seven questions with 25 seconds each and type one answer; rarer correct answers score more points, up to 700. It looks like a pixel-art bus ride past the Leeds skyline at dusk with an owl at the bus stop. A rare-answer quiz, similar in format to Pointless or a daily city quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a1238;--paper:#fff6ea;--blue:#1f5fd6;--deep:#143f94;--gold:#ffc93c;--rose:#d63f6c;--mute:#6b5474}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#4b2468;color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ol,ul{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit;color:var(--ink)}
+button{cursor:pointer;min-height:48px;border:3px solid var(--ink);background:var(--paper);padding:8px 18px;font-weight:600;box-shadow:0 5px 0 var(--ink)}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button.go{background:var(--gold)}
+button.link{border:0;box-shadow:none;background:none;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.px{font-family:"Pixelify Sans",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+main{position:relative;min-height:100dvh;max-width:660px;margin:auto;padding:12px 16px 24px;display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center}
+header button{width:48px;padding:0;box-shadow:none;display:grid;place-items:center}
+header svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3}
+#score{margin-left:auto;background:var(--paper);padding:4px 12px;font-size:22px}
+#score+button{margin-left:0}#score[hidden]+button{margin-left:auto}
+</style>
+<style>#say{position:fixed;z-index:0;background:var(--paper);border:3px solid var(--ink);padding:3px 10px;font-size:15px;font-weight:500;white-space:nowrap;pointer-events:none;transform:translate(-100%,-100%)}</style>
+<canvas id="scene" aria-hidden="true"></canvas><div id="say" aria-hidden="true"></div>
+<main>
+<header>
+ <button id="bMenu" aria-label="Your stats"><svg viewBox="0 0 24 24"><path d="M5 21V11M12 21V4M19 21v-7"/></svg></button>
+ <button id="bHelp" aria-label="How to play" class="px" style="font-size:26px">?</button>
+ <div id="score" class="px" hidden><span id="pts">0</span> / 700</div>
+ <button id="bSound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path id="sndOff" d="M17 9l5 6M22 9l-5 6"/><path id="sndOn" d="M17 8q4 4 0 8" hidden style="display:none"/></svg></button>
+</header>
+
+<style>
+#home{text-align:center;padding-top:clamp(12px,4vh,48px);color:#fff}
+#home h1{font:700 clamp(36px,13vw,92px)/1 "Pixelify Sans",ui-monospace,monospace;color:var(--paper);text-shadow:3px 3px 0 var(--blue),6px 6px 0 var(--deep),9px 9px 0 var(--ink)}
+#home p{font-size:17px;margin-top:10px;text-shadow:0 2px 0 #2a123899}
+#home .acts{display:grid;gap:14px;max-width:290px;margin:20px auto 0}
+#home .go{font-size:22px;min-height:62px}
+#ride{display:inline-block}
+</style>
+<section id="home">
+ <h1>Leedsillion</h1>
+ <p>The daily Leeds quiz</p>
+ <p>7 questions, 25 seconds each.<br>The rarer your answer, the further you ride.</p>
+ <div class="acts">
+  <button class="go" id="bStart">All aboard</button>
+  <button id="bPractice">Practice ride</button>
+ </div>
+ <p id="ride"></p>
+</section>
+
+<style>
+#line{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;padding:0;margin:16px 0 14px}
+#line li{position:relative;isolation:auto;text-align:center;font-size:15px;color:#fff;text-shadow:0 1px 0 var(--ink)}
+#line li::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:6px;background:var(--paper);z-index:0}
+#line li:first-child::before{display:none}
+#line i{position:relative;z-index:1;display:block;width:28px;height:28px;margin:0 auto 2px;border:4px solid var(--ink);border-radius:50%;background:var(--paper)}
+#line .now i{background:var(--gold);box-shadow:0 0 0 4px var(--gold)}
+#line .ok i{background:var(--blue)}#line .no i{background:var(--rose)}
+.card{background:var(--paper);border:3px solid var(--ink);padding:16px 18px}
+.card .tag{color:var(--mute);font-size:17px}
+#q{font-size:clamp(21px,5.6vw,29px);line-height:1.2;font-weight:600;margin-top:4px;text-wrap:balance}
+#clock{height:10px;background:#d9c7c9;margin:14px 0 12px}#clock b{display:block;height:100%;background:var(--blue)}
+#clock.low b{background:var(--rose)}
+#form{display:flex;gap:8px;align-items:stretch}
+#secs{width:46px;flex:none;display:grid;place-items:center;font-size:30px;background:var(--ink);color:var(--gold)}
+#ans{flex:1;min-height:52px;border:3px solid var(--ink);background:#fff;padding:8px 12px;font-size:18px;border-radius:0}
+#form button{background:var(--blue);color:#fff;box-shadow:none;padding:8px 14px}
+#msg{min-height:26px;margin-top:8px;font-weight:500}
+#under{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#bPass{padding:0;flex:none}
+#rev{margin-top:14px}#rev h2{font-size:clamp(34px,9vw,48px);line-height:1.05;margin-top:2px}
+#rev .big{font-size:20px;font-weight:600}
+#rev p{margin-top:8px}#rev button{margin-top:16px;width:100%;margin-bottom:5px}
+</style>
+<section id="play" hidden>
+ <ol id="line" aria-label="Your ride"></ol>
+ <div class="card">
+  <p class="tag px" id="tag"></p>
+  <h2 id="q"></h2>
+  <div id="ask">
+   <div id="clock"><b></b></div>
+   <form id="form" autocomplete="off">
+    <span id="secs" class="px" role="timer">25</span>
+    <input id="ans" aria-label="Your answer" placeholder="Type an answer" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60">
+    <button>Go</button>
+   </form>
+   <div id="under"><p id="msg" role="status"></p><button class="link" id="bPass">Pass</button></div>
+  </div>
+  <div id="rev" hidden>
+   <h2 class="px" id="rTier"></h2>
+   <p class="big" id="rAns"></p>
+   <p id="rMore"></p>
+   <button class="go" id="bNext">Next stop</button>
+  </div>
+ </div>
+</section>
+
+<style>
+#res{margin-top:16px}
+#res .total{font-size:clamp(64px,19vw,104px);line-height:.95}
+#res h2{font-size:22px;line-height:1.25;margin-top:6px}
+#rows{list-style:none;padding:0;margin:16px 0}
+#rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:2px solid #e6d3d0}
+#rows small{font-size:14px;color:var(--mute)}
+#rows b{font-size:24px;line-height:1.1}
+#rows div{height:8px;background:#ead9d6;grid-column:1/-1}#rows div i{display:block;height:100%;background:var(--blue)}
+#res .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+#wait{color:var(--mute);font-size:15px}
+</style>
+<section id="res" class="card" hidden>
+ <p class="tag px" id="resTag"></p>
+ <p class="total px" id="total"></p>
+ <h2 id="dest"></h2>
+ <ol id="rows"></ol>
+ <div class="two"><button class="go" id="bShare">Copy result</button><button id="bAgain">Ride again</button></div>
+ <div class="two"><button id="bPrac2">Practice ride</button><button id="bHome">Back to the stop</button></div>
+ <p id="wait"></p>
+</section>
+</main>
+
+<style>
+dialog{border:3px solid var(--ink);background:var(--paper);color:var(--ink);width:min(520px,calc(100% - 32px));max-height:86dvh;overflow:auto;padding:20px}
+dialog::backdrop{background:#2a1238cc}
+dialog h2{font-size:32px;line-height:1.1;margin-bottom:10px}
+dialog p{margin-bottom:12px}
+dl{display:grid;grid-template-columns:1fr auto;margin:0 0 14px;border-top:2px solid var(--ink)}
+dl>*{margin:0;padding:7px 0;border-bottom:1px solid #dcc6c6}dd{font-weight:600}
+dialog button{width:100%;margin-bottom:5px}
+</style>
+<dialog id="dHelp" aria-labelledby="hh">
+ <h2 id="hh" class="px">How to play</h2>
+ <p>Every question has lots of right answers. Type one before 25 seconds are up. Wrong guess? Try again while the clock runs.</p>
+ <p>The obvious answer scores 10. One that only a proper local would think of scores 100. Close spellings are suggested: press Go again to accept.</p>
+ <dl id="tiers"></dl>
+ <p>Everyone gets the same seven new questions each day, changing at midnight in Leeds. Only your first ride of the day counts towards your streak and best score.</p>
+ <p>Rarity is set by hand, not by counting players' answers. Leedsillion is a fan-made game and isn't linked to any club, council or company it mentions.</p>
+ <button class="go" data-close>Got it</button>
+</dialog>
+<dialog id="dStats" aria-labelledby="sh">
+ <h2 id="sh" class="px">Your rides</h2>
+ <dl id="stats"></dl>
+ <p>Saved in this browser only.</p>
+ <button class="go" data-close>Close</button>
+</dialog>
+
+<script>
+/* QUESTION BANK. Each question: tag, text, then five tiers from obvious (10 pts) to rare (100 pts).
+   Answers are split by ";" and other accepted spellings by "|". sur:1 also accepts surnames. */
+const BANK=[
+{t:'Know your ends',q:'Name an area, town or village in the Leeds district.',a:[
+'Headingley;Hyde Park;Roundhay;Chapel Allerton;Morley;Horsforth;Kirkstall;Pudsey;Leeds city centre|city centre|town',
+'Beeston;Harehills;Chapeltown;Armley;Bramley;Burley;Meanwood;Moortown;Holbeck;Hunslet;Woodhouse;Otley;Wetherby;Seacroft;Garforth;Rothwell;Yeadon;Guiseley;Cross Gates|crossgates;Middleton',
+'Alwoodley;Adel;Cookridge;Farsley;Calverley;Rawdon;Gipton;Oakwood;Belle Isle;Wortley;Farnley;Weetwood;Gledhow;Halton;Whitkirk;Kippax;Stanningley;Burmantofts;Quarry Hill;Little London;Boston Spa;Harewood;Bramhope;Colton;Tingley;Shadwell;West Park;Far Headingley',
+'Swarcliffe;Whinmoor;Killingbeck;Osmondthorpe;Halton Moor;East End Park;Cross Green;Richmond Hill;Lincoln Green;Scott Hall;Potternewton;Moor Allerton;Lawnswood;Tinshill;Ireland Wood;Holt Park;Rodley;Cottingley;Churwell;Gildersome;Drighlington;East Ardsley;West Ardsley;Robin Hood;Oulton;Woodlesford;Methley;Swillington;Allerton Bywater;Micklefield;Scholes;Thorner;Bardsey;Collingham;Aberford;Swinnow;Sheepscar;Mabgate;Beckett Park;Stourton;Beeston Hill;Lofthouse;Barwick-in-Elmet|barwick;Pool-in-Wharfedale|pool;Clifford;Linton;Bramham;Scarcroft',
+'Knowsthorpe;Buslingthorpe;Wothersome;Weardley;Wike;Ledston;Ledsham;Thorp Arch;Arthington;Hawksworth;Mickletown;Adwalton;Fearnville;Wykebeck;Miles Hill;Moor Grange;Pendas Fields;Austhorpe;Manston;Sturton Grange;Potterton;East Keswick;Great Preston;Fulneck;Cockersdale;Tyersal;Carlton;Walton;Micklethwaite;Newall;Steander;Blenheim;Moorside;Thorpe on the Hill']},
+{t:'Mind the gap',q:'Name a working railway station in the Leeds district.',a:[
+'Leeds|leeds city|leeds station','Headingley;Horsforth;Burley Park','Morley;Cross Gates|crossgates;Garforth;New Pudsey|pudsey;Guiseley','Bramley;Kirkstall Forge|kirkstall;Woodlesford;Cottingley','East Garforth;Micklefield']},
+{t:'Vote early',q:'Name a Leeds City Council ward.',a:[
+'Headingley and Hyde Park|headingley|hyde park;Roundhay;Kirkstall','Chapel Allerton;Horsforth;Pudsey;Armley;Moortown;Wetherby;Morley North|morley;Morley South','Alwoodley;Rothwell;Harewood;Beeston and Holbeck|beeston|holbeck;Gipton and Harehills|gipton|harehills;Otley and Yeadon|otley|yeadon;Weetwood;Middleton Park|middleton','Bramley and Stanningley|bramley|stanningley;Calverley and Farsley|calverley|farsley;Guiseley and Rawdon|guiseley|rawdon;Hunslet and Riverside|hunslet;Killingbeck and Seacroft|killingbeck|seacroft;Little London and Woodhouse|little london|woodhouse;Temple Newsam;Cross Gates and Whinmoor|cross gates|crossgates|whinmoor','Adel and Wharfedale|adel;Ardsley and Robin Hood|ardsley|robin hood;Burmantofts and Richmond Hill|burmantofts|richmond hill;Farnley and Wortley|farnley|wortley;Garforth and Swillington|garforth|swillington;Kippax and Methley|kippax|methley']},
+{t:'In the dugout',sur:1,q:'Name someone who has managed Leeds United, caretakers included.',a:[
+'Marcelo Bielsa;Don Revie;Daniel Farke','Howard Wilkinson;Brian Clough;Sam Allardyce;Jesse Marsch;Neil Warnock;David O\'Leary','George Graham;Terry Venables;Simon Grayson;Billy Bremner;Eddie Gray;Garry Monk;Peter Reid;Dennis Wise;Gary McAllister;Jock Stein;Javi Gracia','Jimmy Armfield;Kevin Blackwell;Brian McDermott;Steve Evans;Neil Redfearn;Paul Heckingbottom;Thomas Christiansen;Allan Clarke;Jimmy Adamson;Michael Skubala;Uwe Rösler;Raich Carter;Dave Hockaday','Darko Milanič;Major Frank Buckley;Dick Ray;Arthur Fairclough;Billy Hampson;Willis Edwards;Bill Lambton;Jack Taylor;Bob Roxburgh;Maurice Lindley;David Merrington;Peter Gunby;John Carver;David Geddis;Gwyn Williams']},
+{t:'Marching on',sur:1,q:"Name a winner of Leeds United's men's Player of the Year award.",a:[
+'Pablo Hernández;Norman Hunter;Lucas Radebe;Ethan Ampadu;Daniel James|dan james','Tony Yeboah;Harry Kewell;Rio Ferdinand;Alan Smith;Jermaine Beckford;Gary McAllister;Gordon Strachan;Peter Lorimer;Stuart Dallas;Eddie Gray','Nigel Martyn;Lee Bowyer;Allan Clarke;David Batty;Tony Dorigo;Chris Wood;Robert Snodgrass;Gordon McQueen;Mick Jones;Paul Madeley;Max Gradel;Ross McCormack;Paul Robinson;Gary Kelly','Tony Currie;Trevor Cherry;John Sheridan;John Lukic;Chris Fairclough;Brian Deane;Sam Byram;Alex Mowatt;Charlie Taylor;Ian Baird;Neil Sullivan','Brian Flynn;Kenny Burns;Tommy Wright;Neil Aspin;Ian Snodin;Peter Haddock;Eddie Lewis;Patrick Kisnorbo|paddy kisnorbo']},
+{t:'Born and bred',sur:1,q:'Name a famous person born in the Leeds district.',a:[
+'Mel B|melanie brown|scary spice|melanie b;Alan Bennett;Erling Haaland;Kalvin Phillips','James Milner;Nicola Adams;Jeremy Paxman;Leigh Francis|keith lemon|avid merrion;Corinne Bailey Rae;Chris Moyles;Vic Reeves|jim moir;Malcolm McDowell;Marco Pierre White;Jonny Brownlee|jonathan brownlee','Gabby Logan;Peter O\'Toole;Ernie Wise;Barry Cryer;Matthew Lewis;Josh Warrington;Barbara Taylor Bradford;Len Hutton|leonard hutton|sir len hutton;Lizzie Deignan|lizzie armitstead;Mike Tindall;Aaron Lennon;Alan Smith;Thomas Chippendale;Tom Wilkinson;Kay Mellor','H. H. Asquith|herbert asquith|herbert henry asquith;Angela Griffin;Julian Barratt;Nick Mohammed;Helen Fielding;Keith Waterhouse;Tony Harrison;Beryl Burton;Brian Close;Ray Illingworth;Ralph Ineson;Jonny Howson|jonathan howson;Jake Thackray;Paul Madeley;Noel Whelan','Hedley Verity;Bob Peck;John Atkinson Grimshaw|atkinson grimshaw;Christopher Tolkien;Gerald Kaufman;Sue Ryder;Joseph Aspdin;E. R. Eddison|er eddison']},
+{t:'Out for a wander',q:'Name a park, garden or public green space in the Leeds district.',a:[
+'Roundhay Park|roundhay;Woodhouse Moor|hyde park','Temple Newsam;Golden Acre Park|golden acre;Kirkstall Abbey Park|kirkstall abbey|kirkstall park;Meanwood Park|meanwood valley park|meanwood','Park Square;Burley Park;Middleton Park;Otley Chevin|the chevin|chevin forest park|chevin;Pudsey Park;Armley Park;Potternewton Park;Cross Flatts Park|cross flatts|crossflatts;Beckett Park|becketts park;Lotherton Hall|lotherton;Aire Park;Canal Gardens;Harewood House|harewood','Bramley Falls|bramley fall park|bramley falls park;East End Park;Chapel Allerton Park;The Hollies;Horsforth Hall Park;Gotts Park;Western Flatts Park|western flatts;Rothwell Country Park;Holbeck Moor;Hunslet Moor;Manston Park;Lovell Park;Woodhouse Ridge;Bramley Park;Springhead Park;Rodley Nature Reserve','Scatcherd Park;Nunroyd Park;Tarnfield Park;Micklefield Park;Primrose Valley Park|primrose valley;Penny Pocket Park;Farnley Hall Park;Breary Marsh;Gledhow Valley Woods']},
+{t:'Retail therapy',q:'Name a shopping centre, arcade, market or retail park in the Leeds district.',a:[
+'Trinity Leeds|trinity;White Rose Centre|white rose|white rose shopping centre;Kirkgate Market|leeds market|leeds kirkgate market','Victoria Gate;Victoria Quarter|victoria leeds;Merrion Centre|merrion;Corn Exchange|leeds corn exchange;St John\'s Centre|st johns|st johns shopping centre','Crown Point|crown point retail park;The Core|headrow shopping centre;Grand Arcade;The Light;Thornton\'s Arcade|thorntons;Queens Arcade;County Arcade;The Springs|thorpe park;Crossgates Centre|cross gates shopping centre|crossgates shopping centre','Owlcotts Centre|owlcotts;Arndale Centre|headingley central|arndale;Kirkstall Bridge Retail Park|kirkstall bridge;Penny Hill Centre|penny hill;Moor Allerton Centre|moor allerton;Cross Arcade;Guiseley Retail Park|westside retail park;Killingbeck Retail Park','Burton Arcade;Horsefair Centre|horsefair;Orchard Gate;Armley Town Street Market;Pudsey Market;Otley Market;Morley Market|morley market hall']},
+{t:'Muddy waters',q:'Name a river, canal, beck, lake or reservoir in the Leeds district.',a:[
+'River Aire|aire;Leeds and Liverpool Canal|leeds liverpool canal|leeds to liverpool canal','Waterloo Lake|roundhay park lake|roundhay lake;River Wharfe|wharfe','Aire and Calder Navigation|aire calder navigation;Eccup Reservoir|eccup;Yeadon Tarn|tarn;Meanwood Beck','Hol Beck;Wyke Beck;Adel Beck;Golden Acre Lake;River Calder|calder;Paul\'s Pond;Upper Lake','Cock Beck;Sheepscar Beck;Farnley Beck;Gledhow Beck;Wortley Beck;Collingham Beck;Oil Mill Beck;Bramhope Beck;Timble Beck;Ardsley Reservoir']},
+{t:'Turn it up',q:'Name a band or musician from Leeds, or formed in Leeds.',a:[
+'Kaiser Chiefs;Mel B|melanie brown|spice girls|scary spice','Soft Cell|marc almond;Corinne Bailey Rae;Alt-J;The Pigeon Detectives;The Sisters of Mercy;Chumbawamba','Gang of Four;The Wedding Present;Yard Act;English Teacher;The Music;The Mission;Utah Saints;Nightmares on Wax;Pulled Apart by Horses;Dinosaur Pile-Up;Eagulls','The Mekons;Scritti Politti;Hadouken!;Forward, Russia!|forward russia;Submotion Orchestra;Gentleman\'s Dub Club;Jake Thackray;Cud;The Bridewell Taxis|bridewell taxis;Red Lorry Yellow Lorry;Higher Power;Iration Steppas;Sky Larkin','Delta 5;The Three Johns;Age of Chance;Girls at Our Best!;The March Violets;Abrasive Wheels;Salvation;Christie;The Expelled;Send More Paramedics;Ital Rockers;This Et Al;Icon A.D.|icon ad;Big Cheese']},
+{t:'Day out',q:'Name a museum, gallery, historic house or visitor attraction in the Leeds district.',a:[
+'Royal Armouries|armouries|royal armouries museum;Leeds City Museum|city museum;Kirkstall Abbey','Leeds Art Gallery|art gallery;Tropical World;Harewood House|harewood;Temple Newsam|temple newsam house','Thackray Museum of Medicine|thackray|thackray museum|thackray medical museum;Abbey House Museum|abbey house;Armley Mills|leeds industrial museum|industrial museum;Lotherton Hall|lotherton;Henry Moore Institute|henry moore;Elland Road','Middleton Railway;Thwaite Watermill|thwaite mills|thwaite mill;Leeds Discovery Centre|discovery centre;Meanwood Valley Urban Farm|meanwood valley farm|meanwood farm;The Tetley;Home Farm;Headingley Stadium','Stanley & Audrey Burton Gallery|stanley and audrey burton|burton gallery;Treasures of the Brotherton|brotherton;M&S Archive|marks and spencer archive|m and s archive;Horsforth Village Museum|horsforth museum;Fulneck Moravian Museum|fulneck museum;Otley Museum;Sunny Bank Mills;Leeds Museum of Rugby']},
+{t:'Doors at seven',q:'Name a theatre, gig venue or nightclub in Leeds, open or closed.',a:[
+'First Direct Arena|leeds arena|first direct bank arena|arena;O2 Academy|leeds academy|academy','Leeds Playhouse|west yorkshire playhouse|playhouse;Grand Theatre|leeds grand|the grand;Brudenell Social Club|brudenell|the brude;City Varieties|city varieties music hall;Leeds Town Hall|town hall','The Wardrobe;Belgrave Music Hall|belgrave;The Cockpit|cockpit;Key Club|the key;Leeds University Union|stylus|leeds uni union;The Warehouse|warehouse;Beaver Works|beaverworks;Millennium Square;Carriageworks Theatre|carriageworks;Project House;Fibre;Pryzm;Mint Club|mint','HiFi Club|hifi|hi fi;Howard Assembly Room;Wharf Chambers;Oporto;Hyde Park Book Club;The Refectory|refectory|leeds refectory;The Faversham|faversham|the fav;Canal Mills;Queens Hall;Duchess of York|the duchess;Mine;Mission;Church;Old Woollen|the old woollen;Seven Arts|seven;Back to Basics;Yorkshire Dance','Le Phonographique|the phono;F Club;The Orbit|orbit;Temple of Boom|boom;Chunk;Leeds Irish Centre|irish centre;Lending Room|the library;stage@leeds|stage at leeds;Riley Smith Hall|riley smith|riley smith theatre;Yeadon Town Hall;Pudsey Civic Hall|pudsey civic;The New Roscoe|roscoe;Majestyk|the majestic|majestic;Gatecrasher;Bondi Beach;Slung Low|the holbeck']},
+{t:'Street smart',q:'Name a street, road or square in Leeds city centre.',a:[
+'Briggate;The Headrow|headrow;Call Lane;Millennium Square','Boar Lane;Albion Street;Vicar Lane;Park Row;Greek Street;Woodhouse Lane;City Square;Wellington Street;Merrion Street','Kirkgate;The Calls;Cookridge Street;Great George Street;New Briggate;Park Square;Duncan Street;Bond Street;Commercial Street;King Street;Swinegate;Lands Lane;Mill Hill;George Street;Eastgate;Whitehall Road;Lower Briggate;Albion Place;East Parade;New York Street;Neville Street','South Parade;St Paul\'s Street;York Place;Park Place;Infirmary Street;Queen Street;Sovereign Street;New Station Street;King Edward Street;Queen Victoria Street;Assembly Street;North Street;Calverley Street;Wade Lane;Dortmund Square;Bishopgate Street;Aire Street;Central Road;Basinghall Street;Portland Crescent;Portland Way;Mark Lane;Harewood Street;Cross Belgrave Street;Belgrave Street;Oxford Place;Crown Street;Meadow Lane;Water Lane;Dock Street;Trevelyan Square;St Peter\'s Street','Quebec Street;Russell Street;Fish Street;Butts Court;Rossington Street;St Anne\'s Street;Templar Street;Lady Lane;Butts;Turk\'s Head Yard;Pitt Row;Heaton\'s Court;Hirst\'s Yard;Blayds Yard;Queen\'s Court;Back Row;Westgate;Lisbon Street;Bedford Street;Bank Street;Market Street;Upper Fountaine Street;Cloth Hall Street;High Court;Concordia Street;Waterloo Street;Bowman Lane']},
+{t:'Team talk',q:'Name a sports team or club from the Leeds district, past or present.',a:[
+'Leeds United|lufc;Leeds Rhinos|rhinos','Yorkshire County Cricket Club|yorkshire ccc|yorkshire cricket|yorkshire;Leeds Tykes|yorkshire carnegie|leeds carnegie|tykes','Northern Superchargers|superchargers|sunrisers leeds;Hunslet RLFC|hunslet|hunslet hawks;Farsley Celtic|farsley;Leeds Knights|knights;Guiseley AFC|guiseley;Leeds Force','Garforth Town|garforth;Bramley Buffaloes|bramley;Leeds City|leeds city fc;Leeds Chiefs;Otley RUFC|otley;Morley RFC|morley;Yorkshire Amateur|yorkshire amateurs','Leeds Parish Church;Holbeck RLFC|holbeck;Headingley RFC;Roundhegians;Leeds Corinthians;Stanningley;Oulton Raiders;Milford;East Leeds;Leeds Modernians;Leeds Hyde Park Harriers|hyde park harriers;Leeds City AC;Moortown RUFC;West Leeds RUFC;Yeadon AFC;Pudsey St Lawrence']},
+{t:'Lights, camera, Leeds',q:'Name a TV show or film made or set in the Leeds area.',a:[
+'Emmerdale|emmerdale farm;Countdown','Peaky Blinders;The Damned United|damned united;Heartbeat','Fat Friends;Rising Damp;A Touch of Frost;DCI Banks;Gentleman Jack;The Great British Sewing Bee|sewing bee|great british sewing bee','The Beiderbecke Affair|beiderbecke;The Syndicate;At Home with the Braithwaites|the braithwaites;3-2-1|321|three two one;Calendar;Through the Keyhole;Look North|bbc look north;Victoria','Harry\'s Game;The Gaffer;Queenie\'s Castle;Winner Takes All;Mischief Night;Married Single Other;Residue;The Beiderbecke Tapes;The Beiderbecke Connection;Roundhay Garden Scene']},
+{t:'Middle lane',q:'Name a numbered motorway or A road that runs through the Leeds district.',a:[
+'M1;M62','M621;A1|a1 m|a1m;A64;A65;A58','A61;A660;A647;Leeds Inner Ring Road|a58 m|a58m|inner ring road;A6120|ring road|outer ring road','A62;A63;A653;A6110;A658;A64(M)|a64m|a64 m;A643;A639;A642','A659;A657;A650;A654;A656;A61(M)|a61m|a61 m;A168;A661']},
+{t:'Last orders',q:'Name a pub in the Leeds district, open or closed.',a:[
+'Whitelock\'s|whitelocks ale house|whitelocks first city luncheon bar;The Original Oak|original oak|the oak','The Skyrack|skyrack;The Box|box;The Angel|angel inn;Head of Steam;The Scarbrough|scarbrough hotel|scarborough|scarbrough taps;The Adelphi|adelphi;Stick or Twist;The Hyde Park|hyde park','Duck and Drake;The Palace;Lamb & Flag|lamb and flag;The Cross Keys|cross keys;Midnight Bell;Northern Monk|northern monk refectory;Tapped;Brewery Tap;Headingley Taps;Three Horseshoes;Woodies;Hedley Verity;Victoria|victoria family and commercial;The Packhorse|pack horse;The Fenton;Becketts Bank;The Ship;Templar|the templar hotel;Water Lane Boathouse','The Eldon;The Library;The Griffin|griffin;The Grove|grove inn;Town Hall Tavern;Horse & Trumpet|horse and trumpet;The New Inn;Kirkstall Bridge Inn|kirkstall bridge;The Regent;The Myrtle|myrtle tavern;The West Riding;The Cardigan Arms|cardigan;Three Hulats;The Mustard Pot;Fox and Newt;The Reliance;The General Eliott|general elliott;The Chained Bull;The Abbey Inn;The Bingley Arms|bingley arms','The Garden Gate;The Rising Sun;Chequers Inn|the chequers;The Royal Oak;The Old Unicorn;Barley Corn;The Beulah;The Whip;The Roscoe;The Bricklayers Arms|bricklayers;The Chemic Tavern|the chemic;The Swan;The Fforde Grene|fforde grene;The Gaiety;The Dyneley Arms|dyneley arms;The Peacock|old peacock;The Drysalters;The Junction;The Fleece;The Black Bull;The Windmill;The Star and Garter;The Commercial;The Nags Head;The Red Lion;The White Swan;The Half Moon']},
+{t:'Made in Leeds',q:'Name a company or brand founded in the Leeds district.',a:[
+'Marks & Spencer|marks and spencer|m and s|m&s|marks;Asda','Tetley\'s|tetley|joshua tetley|tetleys brewery;Jet2;First Direct','Sky Bet|sky betting and gaming;Northern Monk;Harry Ramsden\'s;Leeds Building Society;Waddingtons|john waddington|waddington;Yorkshire Post','Schofields;Silver Cross;Kirkstall Brewery;Leeds Permanent Building Society|leeds permanent;Next|hepworths|j hepworth;Radio Aire;Leeds Brewery;Bundobust;Optare','Burmantofts Pottery|burmantofts;Hunslet Engine Company|hunslet engine;Charles H. Roe|roe;John Fowler & Co|john fowler|fowler;Manning Wardle;Kitson and Company|kitson;Hudswell Clarke;Leeds Pottery;TPP;Joseph Watson|watsons soap;Thackray;Greenwood and Batley;Caddick;Allied Glass']},
+{t:'School run',q:'Name a school, college or university in the Leeds district.',a:[
+'University of Leeds|leeds uni|leeds university|uni of leeds;Leeds Beckett University|leeds beckett|beckett|leeds met','Leeds Trinity University|leeds trinity|trinity;Leeds Arts University|leeds art college|leeds arts;Leeds City College|city college;Leeds Conservatoire|leeds college of music;Roundhay School|roundhay;Grammar School at Leeds|gsal|leeds grammar school|leeds grammar;Notre Dame|notre dame sixth form','Lawnswood School|lawnswood;Allerton Grange;Cardinal Heenan;Allerton High School|allerton high;Horsforth School|horsforth;Prince Henry\'s Grammar School|prince henrys;Garforth Academy|garforth;Elliott Hudson College|elliott hudson;Guiseley School|guiseley;Morley Academy|the morley academy|morley;Pudsey Grammar School|pudsey grammar|pudsey grangefield;Abbey Grange;Leeds East Academy;Leeds West Academy;Cockburn School|cockburn','Temple Moor;Corpus Christi;Mount St Mary\'s;Benton Park;Carr Manor;Ralph Thoresby;Woodkirk Academy|woodkirk;Rodillian Academy|rodillian;Royds School|royds;Brigshaw;Boston Spa Academy|boston spa;Wetherby High School|wetherby high;Crawshaw Academy|crawshaw;Priesthorpe;Co-op Academy Leeds|coop academy|co-op academy;John Smeaton Academy|john smeaton;Bruntcliffe Academy|bruntcliffe;UTC Leeds','Ruth Gorse Academy|ruth gorse;Bishop Young;Fulneck School|fulneck;The Farnley Academy|farnley academy;Dixons Unity Academy|dixons unity;Gateways School|gateways;Leeds Jewish Free School;Leeds Mathematics School|leeds maths school;St Mary\'s Menston|st marys;Primrose High School;Intake High School|intake;City of Leeds School|city of leeds;Matthew Murray School|matthew murray;Moorlands School;West Park High School|west park']},
+{t:'Look up',q:'Name a landmark building in Leeds.',a:[
+'Leeds Town Hall|town hall;Corn Exchange|leeds corn exchange;Kirkstall Abbey','Bridgewater Place|the dalek|dalek;Elland Road;First Direct Arena|leeds arena|arena;Leeds Civic Hall|civic hall;Queens Hotel|the queens;Royal Armouries;Headingley Stadium|headingley','Parkinson Building|parkinson|parkinson tower;Leeds Minster|minster|leeds parish church;Altus House;Leeds Cathedral|st annes cathedral;Leeds Playhouse|playhouse;Harewood House;Temple Newsam House|temple newsam;Grand Theatre;Kirkgate Market;Victoria Gate;Leeds Art Gallery|art gallery;Leeds City Museum|city museum;Hyde Park Picture House;Candle House;Sky Plaza;Leeds General Infirmary|lgi','Temple Works|temple mill;The Majestic|majestic;Broadcasting Tower|broadcasting place;Roger Stevens Building|roger stevens;Quarry House|the kremlin;Central Library|leeds central library|leeds library;Holy Trinity Church|holy trinity;Tower Works;Armley Gaol|armley prison|leeds prison|hmp leeds;Brotherton Library|brotherton;The Round Foundry|round foundry;St Aidan\'s Church|st aidans;Clarence Dock|leeds dock','St Paul\'s House;Black Prince Building;St John\'s Church|st john the evangelist;Potternewton Mansion;Time Ball Buildings|time ball;First White Cloth Hall|white cloth hall;Mill Hill Chapel;Bank House;Pinnacle|the pinnacle;Adel Church|st john the baptist adel;Dark Arches|the dark arches;Morley Town Hall']},
+{t:'Pen pals',q:"Name one of Leeds's twin or partner cities.",a:[
+'Dortmund','Lille','Brno;Durban','Hangzhou;Louisville','Siegen;Kharkiv|kharkov']},
+{t:'Return to sender',num:'LS',q:'Name an LS postcode district, like "LS" plus a number.',a:[
+'LS1;LS6;LS2','LS7;LS8;LS11;LS4;LS5;LS9','LS3;LS10;LS12;LS13;LS16;LS17;LS18;LS28;LS27;LS15','LS14;LS19;LS20;LS21;LS22;LS25;LS26;LS29','LS23;LS24;LS88;LS98;LS99']},
+{t:'Blue and amber',sur:1,q:'Name someone who has played for Leeds in rugby league (Leeds Rhinos or Leeds RLFC).',a:[
+'Rob Burrow;Kevin Sinfield','Jamie Peacock;Danny McGuire;Ryan Hall;Jamie Jones-Buchanan','Keith Senior;Kylie Leuluai;Barrie McDermott;Ellery Hanley;Garry Schofield;Iestyn Harris;Adrian Morley;Zak Hardaker;Kallum Watkins;Harry Newman;Ash Handley','Brent Webb;Matt Diskin;Ali Lauitiiti;Carl Ablett;Stevie Ward;Brodie Croft;Lachlan Miller|lachie miller;Joel Moon;Brett Delaney;Gareth Ellis;Mark Calderwood;Francis Cummins;Scott Donald;Marcus Bai;Willie Poching;Richie Myler;Luke Gale;Aidan Sezer;Chev Walker;Ryan Bailey;Daryl Powell;Cameron Smith','Lewis Jones;John Holmes;Eric Harris;Bev Risman;Syd Hynes;John Atkinson;Alan Smith;Les Dyl;Ray Batten;Mick Shoebottom;Dave Heron;David Ward;Craig Innes;Alan Tait;Tonie Carroll;Brad Clyde;Andy Hay;Anthony Farrell']},
+{t:'Champions, 1992',sur:1,q:"Name a player who appeared for Leeds United in their title-winning 1991–92 league season.",a:[
+'Eric Cantona;Gary McAllister;Gordon Strachan','Gary Speed;David Batty;Lee Chapman','Rod Wallace;John Lukic;Tony Dorigo;Chris Fairclough;Chris Whyte','Mel Sterland;Steve Hodge;Carl Shutt;Jon Newsome;David Wetherall;Gary Kelly','John McClelland;Mike Whitlow;Imre Varadi;Bobby Davison;Tony Agana;Chris Kamara;Andy Williams']},
+{t:'Bank holiday mud',q:'Name an act that has headlined Leeds Festival.',a:[
+'Arctic Monkeys;Foo Fighters;Eminem;Oasis','Muse;Blur;Green Day;The Killers;Red Hot Chili Peppers|chilli peppers;Metallica;Billie Eilish;Stormzy;Travis Scott;The 1975|1975;Liam Gallagher;Kings of Leon;Radiohead;Dave;Charli XCX','Blink-182|blink 182;Linkin Park;Kasabian;Kendrick Lamar;The Strokes;Biffy Clyro;Pulp;Guns N\' Roses|guns and roses;Post Malone;Chappell Roan;Lana Del Rey;Sam Fender;Rage Against the Machine|ratm;My Chemical Romance;Paramore;Fall Out Boy;Panic! at the Disco;Twenty One Pilots;Hozier;The White Stripes;Raye;Fontaines D.C.;Bring Me the Horizon;The Cure;The Prodigy|prodigy;Stereophonics;Florence and the Machine','Queens of the Stone Age;Mumford & Sons|mumford and sons;The Libertines;Foals;Disclosure;Catfish and the Bottlemen;Fred Again..|fred again;Gerry Cinnamon;Megan Thee Stallion;Halsey;Imagine Dragons;Pearl Jam;The Smashing Pumpkins;Franz Ferdinand;Travis;Manic Street Preachers|manics;Iron Maiden;Pixies;Chase & Status|chase and status;Arcade Fire','The Charlatans;The Darkness;Razorlight']},
+{t:'Famous freshers',sur:1,q:'Name a well-known former student of a university or art college in Leeds.',a:[
+'Keir Starmer|sir keir starmer;Marc Almond','Mark Knopfler;Henry Moore;Damien Hirst;Barbara Hepworth;Corinne Bailey Rae;Alt-J','Wole Soyinka;Alistair McGowan;Barry Cryer;Jack Straw;Jay Rayner;Chris Pine;Dave Ball;Little Boots|victoria hesketh','Clare Short;Nicholas Witchell;Andrew Eldritch;Andy Gill;Jon King;Green Gartside;David Gedge;Alan Yentob;Gus Unger-Hamilton','Ngũgĩ wa Thiong\'o|ngugi;Piers Sellers;Tony Harrison;Storm Jameson;Jon Langford;Kenneth Armitage']},
+{t:'Clear your throat',q:'Name a place in the Leeds district ending in "-ley".',a:[
+'Headingley;Morley;Otley','Armley;Bramley;Burley;Guiseley','Farnley;Wortley;Rodley;Farsley;Stanningley;Calverley','Methley;Cottingley;Alwoodley;Far Headingley;Lower Wortley','Weardley;New Farnley;Upper Armley;Old Farnley;Upper Wortley']},
+{t:'Howzat',sur:1,q:'Name someone who has played county cricket for Yorkshire.',a:[
+'Joe Root;Geoffrey Boycott|geoff boycott;Harry Brook;Jonny Bairstow','Michael Vaughan;Fred Trueman;Darren Gough;Adil Rashid;Sachin Tendulkar','Len Hutton;Brian Close;Ray Illingworth;Matthew Hoggard;Ryan Sidebottom;Tim Bresnan;Gary Ballance;Adam Lyth;Dawid Malan;Craig White;Hedley Verity;Liam Plunkett','Herbert Sutcliffe;Wilfred Rhodes;George Hirst;David Bairstow;Chris Old;Anthony McGrath;Martyn Moxon;Michael Bevan;Darren Lehmann;David Byas;Richard Blakey;Paul Jarvis;Arnie Sidebottom;Azeem Rafiq;Andrew Gale;Steven Patterson;Jack Brooks;Ben Coad;Cheteshwar Pujara;Kane Williamson;Jason Gillespie;Shan Masood;Jacques Rudolph;Matthew Fisher;George Hill;Dom Bess;Tom Kohler-Cadmore','Lord Hawke;Percy Holmes;Bill Bowes;Johnny Wardle;Bob Appleyard;Phil Sharpe;Jimmy Binks;Tony Nicholson;Doug Padgett;Ken Taylor;Norman Yardley;Maurice Leyland;Schofield Haigh;Bobby Peel;Roy Kilner;Emmott Robinson;Kevin Sharp;Jim Love;Bill Athey;Graham Stevenson;Phil Carrick;Peter Hartley;Chris Silverwood;Gavin Hamilton;Matthew Wood;Joe Sayers;Younis Khan;Richie Richardson']}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),PTS=[10,30,60,85,100],
+TIER=['Day tripper','Fresher','Local','Loiner','Wise owl'],SECS=25,LAUNCH=Date.UTC(2026,11,26),KEY='loiner.v1';
+const REMARK=[['Everyone says that one.','Bit obvious, love.'],['Not bad, that.','You\'ve been here before.'],['Now then!','Proper answer.'],['Reyt good!','You must live here.'],['Twit-twoo! Hero.','I\'d forgotten that one.']];
+const IDLE=['Now then.','Tick tock…','Go rarer!','Think local.','Is it raining?','No rush. Well, some.'];
+
+/* ---------- matching ---------- */
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['’.!]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^the /,'').replace(/\bsaint\b/g,'st');
+const Q=new Map();const prep=(b,id)=>{Q.set(id,b);b.id=id;b.map=new Map();b.list=b.a.map(t=>t.split(';').map(x=>x.split('|')[0]).filter(x=>x&&!x.includes('?')));
+ b.a.forEach((t,i)=>t.split(';').forEach(x=>{const[n,...al]=x.split('|');if(!n||n.includes('?'))return;
+  for(const k of[n,...al].map(norm))if(k&&!b.map.has(k))b.map.set(k,{n,i})}));
+ if(b.sur)b.a.forEach((t,i)=>t.split(';').forEach(x=>{const n=x.split('|')[0],k=norm(n).split(' ').pop();if(k.length>2&&!b.map.has(k))b.map.set(k,{n,i})}))};BANK.forEach(prep);
+/* Dated sets: days/N.json holds ride N's seven questions (ride 1 = 26 Dec 2026). If one is missing, the bank above is used. */
+const sets={};const load=async n=>{if(n in sets)return sets[n];try{const x=await fetch(`days/${n}.json`);if(!x.ok)throw 0;const d=await x.json();if(d.questions.length!==7)throw 0;d.questions.forEach((b,i)=>prep(b,`d${n}-${i}`));return sets[n]=d.questions.map(b=>b.id)}catch{return null}};
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+function look(b,raw){let k=norm(raw);if(b.num&&/^\d+$/.test(k))k='ls'+k;if(b.num)k=k.replace(/\s/g,'');
+ const v=[k,k.replace(/^leeds /,''),k.replace(/ (leeds|pub|station|railway station|road|street|ward|school|academy|river)$/,'')];
+ for(const x of v)if(b.map.has(x))return{hit:b.map.get(x)};
+ if(/\d/.test(k)||k.length<4)return{};
+ let best,bd=9;for(const[a,h]of b.map){if(/\d/.test(a)||a.length<4||Math.abs(a.length-k.length)>2)continue;const d=dist(k,a);if(d<bd){bd=d;best=h}}
+ return bd<=(k.length>7?2:1)?{near:best}:{}}
+
+/* ---------- day and storage ---------- */
+const lon=()=>{const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return p};
+const today=()=>{const p=lon();return Math.max(1,Math.round((Date.UTC(p.year,p.month-1,p.day)-LAUNCH)/864e5)+1)};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuffle=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const PER=Math.floor(BANK.length/7);
+const daily=n=>{if(sets[n])return sets[n];const c=Math.floor((n-1)/PER),k=(n-1)%PER;return shuffle([...BANK.keys()],rng(c*7919+113)).slice(k*7,k*7+7)};
+let db={days:{},streak:0,last:0,best:0,sound:0};
+try{db={...db,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}};
+const sum=l=>l.reduce((s,x)=>s+x.p,0);
+
+/* ---------- sound ---------- */
+let ac;const beep=(...ns)=>{if(!db.sound)return;try{ac=ac||new AudioContext();ac.resume();ns.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.15)})}catch{}};
+const sndUI=()=>{$('sndOn').style.display=db.sound?'':'none';$('sndOff').style.display=db.sound?'none':'';$('bSound').setAttribute('aria-pressed',!!db.sound);$('bSound').setAttribute('aria-label',db.sound?'Turn sound off':'Turn sound on')};
+$('bSound').onclick=()=>{db.sound=db.sound?0:1;save();sndUI();beep(523,784)};
+
+/* ---------- game ---------- */
+let g=null,end=0,open=false,near=null,lastS=0,say='Now then.',view='home';
+const show=v=>{view=v;for(const i of['home','play','res'])$(i).hidden=i!==v;$('score').hidden=v!=='play';scrollTo(0,0)};
+const talk=s=>{say=s};
+function home(){show('home');const n=today(),d=db.days[n];$('bStart').textContent=d?"See today's result":'All aboard';
+ $('ride').textContent='Ride #'+n+(d?', '+sum(d)+' points':'')+(db.streak&&db.last>=n-1?', streak '+db.streak:'');talk('Now then.')}
+function start(mode,ids){g={mode,n:today(),ids,log:[]};show('play');ask()}
+function line(){$('line').innerHTML=g.ids.map((_,i)=>{const l=g.log[i];return`<li class="${l?(l.p?'ok':'no'):i===g.log.length?'now':''}"><i></i><span class="px">${l?l.p:i+1}</span></li>`}).join('')}
+function ask(){const i=g.log.length,b=Q.get(g.ids[i]);line();$('pts').textContent=sum(g.log);$('tag').textContent=`Stop ${i+1} of 7: ${b.t}`;$('q').textContent=b.q;
+ $('ask').hidden=false;$('rev').hidden=true;$('msg').textContent='';$('ans').value='';near=null;end=performance.now()+SECS*1000;lastS=SECS;open=true;$('ans').focus({preventScroll:true});talk(IDLE[Math.random()*IDLE.length|0]);tick()}
+function tick(){if(!open)return;const left=Math.max(0,end-performance.now()),s=Math.ceil(left/1000);
+ $('clock').firstElementChild.style.width=left/SECS/10+'%';$('secs').textContent=s;$('clock').className=s<=5?'low':'';
+ if(s!==lastS){lastS=s;if(s<=5&&s)beep(330);if(s===12)talk(IDLE[Math.random()*IDLE.length|0])}
+ if(!left)return done(null,'time');setTimeout(tick,100)}
+function done(h,why){open=false;const b=Q.get(g.ids[g.log.length]),p=h?PTS[h.i]:0;g.log.push({q:b.id,a:h?h.n:'',p});line();$('pts').textContent=sum(g.log);
+ $('ask').hidden=true;$('rev').hidden=false;$('rTier').textContent=h?`${TIER[h.i]} +${p}`:why==='time'?"Time's up":'Passed';
+ $('rAns').textContent=h?h.n:'No points for this stop.';
+ const pick=shuffle(b.list.map((l,i)=>l.map(n=>({n,i}))).flat().filter(x=>x.i>=(h?Math.max(3,h.i):3)&&(!h||x.n!==h.n)),Math.random).sort((x,y)=>y.i-x.i).slice(0,3);
+ $('rMore').textContent=h&&h.i===4?(pick.length?'Also worth 100: ':'')+pick.map(x=>x.n).join(', '):'You could have had: '+pick.map(x=>`${x.n} (${PTS[x.i]})`).join(', ');
+ $('bNext').textContent=g.log.length<7?'Next stop':'See how far you got';$('bNext').focus({preventScroll:true});
+ if(h){beep(...[[392],[392,523],[392,523,659],[523,659,784],[523,659,784,1047]][h.i]);talk(REMARK[h.i][Math.random()*2|0])}else{beep(220,165);talk('Never mind, love.')}}
+$('form').onsubmit=e=>{e.preventDefault();if(!open)return;const b=Q.get(g.ids[g.log.length]),v=$('ans').value;if(!v.trim())return;
+ if(near&&norm(v)===near.k)return done(near.h);
+ const r=look(b,v);if(r.hit)return done(r.hit);
+ if(r.near){near={k:norm(v),h:r.near};$('msg').textContent=`Did you mean ${r.near.n}? Press Go again.`}
+ else{near=null;$('msg').textContent='Not on our list. Try another!';$('ans').select();beep(180)}};
+$('bPass').onclick=()=>open&&done(null,'pass');
+$('bNext').onclick=()=>g.log.length<7?ask():finish();
+const DEST=[[0,'You never left the depot.'],[60,'You got as far as City Square.'],[150,'You rode out to Burley.'],[240,'You made it to Headingley.'],[330,'You made it to Horsforth.'],[420,'You rode all the way to Yeadon.'],[520,'You rode right out to Otley. Proper Loiner.'],[620,'End of the line at Wetherby. Give this one the keys to the city.']];
+function finish(){if(g.mode==='daily'&&!db.days[g.n]){db.streak=db.last===g.n-1?db.streak+1:1;db.last=g.n;db.best=Math.max(db.best,sum(g.log));db.days[g.n]=g.log;save()}results()}
+function results(){show('res');const s=sum(g.log);$('resTag').textContent=g.mode==='practice'?'Practice ride':`Ride #${g.n}${g.mode==='replay'?', replay':''}`;$('total').textContent=s;$('dest').textContent=DEST.filter(d=>s>=d[0]).pop()[1];
+ $('rows').replaceChildren(...g.log.map(l=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b'),q=document.createElement('small'),d=document.createElement('div'),i=document.createElement('i');a.textContent=l.a||'No answer';b.className='px';b.textContent=l.p;q.textContent=Q.get(l.q)?.t||'';i.style.width=l.p+'%';d.append(i);li.append(a,b,q,document.createElement('span'),d);return li}));
+ $('bAgain').hidden=g.mode==='practice';$('bShare').textContent='Copy result';talk(s>=420?'What a ride!':'Same time tomorrow?');wait()}
+function wait(){if(view!=='res')return;const p=lon(),m=1440-p.hour*60-p.minute;$('wait').textContent=`Next daily ride in ${m/60|0}h ${m%60}m.`;setTimeout(wait,2e4)}
+$('bShare').onclick=async()=>{const sq=p=>p===100?'🦉':p>=85?'🟦':p>=60?'🟩':p>=30?'🟨':p?'🟧':'⬛';
+ const t=`Leedsillion ${g.mode==='practice'?'practice':'#'+g.n}: ${sum(g.log)}/700\n${g.log.map(l=>sq(l.p)).join('')}\n${$('dest').textContent}`;
+ try{await navigator.clipboard.writeText(t);$('bShare').textContent='Copied'}catch{$('bShare').textContent="Couldn't copy"}};
+const practice=()=>start('practice',shuffle([...Q.keys()].filter(k=>typeof k==='number'||+k.slice(1).split('-')[0]<today()),Math.random).slice(0,7));
+const past=async()=>{const n=today(),p=[];for(let i=5;i<n;i++)p.push(i);for(const i of shuffle(p,Math.random).slice(0,5))await load(i)};
+$('bStart').onclick=async()=>{const n=today(),d=db.days[n];if(!d&&!(n in sets)){$('ans').focus();await load(n)}if(d){g={mode:'daily',n,ids:d.map(x=>x.q),log:d};results()}else start('daily',daily(n))};
+$('bAgain').onclick=()=>start('replay',g.ids);$('bPractice').onclick=$('bPrac2').onclick=practice;$('bHome').onclick=home;
+$('tiers').innerHTML=TIER.map((t,i)=>`<dt>${t}</dt><dd>${PTS[i]}</dd>`).join('');
+$('bHelp').onclick=()=>$('dHelp').showModal();
+$('bMenu').onclick=()=>{const v=Object.values(db.days),s=v.map(sum);$('stats').innerHTML=[['Daily rides',v.length],['Streak',db.last>=today()-1?db.streak:0],['Best score',db.best],['Average',s.length?Math.round(s.reduce((a,b)=>a+b,0)/s.length):0],['Wise owl answers',v.flat().filter(x=>x.p===100).length]].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');$('dStats').showModal()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* ---------- pixel scene ---------- */
+const cv=$('scene'),c=cv.getContext('2d');let S=2,W,H,sky,far,mid,near2;
+const mk=(w,h,f)=>{const k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d'),R=(col,a,b,p,q)=>{x.fillStyle=col;x.fillRect(a|0,b|0,p|0,q|0)};f(R,x);return k};
+const dome=(R,col,cx,by,r,h)=>{for(let y=0;y<h;y++){const w=Math.round(r*Math.sqrt(1-(y/h)**2));R(col,cx-w,by-y-1,w*2,1)}};
+function townHall(R,x,b){const s='#6d3f78',d='#4f2b63',l='#9a5f8d',g='#ffd27a';
+ R(s,x,b-34,100,34);R(l,x-2,b-37,104,3);R(d,x,b-6,100,6);for(let i=0;i<12;i++)if(i<4||i>7){R(l,x+3+i*8,b-32,2,26);R(i%3?g:d,x+7+i*8,b-26,3,9);}
+ R(d,x+34,b-32,32,26);for(let i=0;i<5;i++)R(l,x+34+i*7,b-32,3,26);
+ for(const u of[4,94]){R(l,x+u,b-43,3,6);dome(R,s,x+u+1,b-43,3,4)}
+ R(s,x+38,b-58,24,22);R(l,x+36,b-60,28,3);R(l,x+38,b-58,2,20);
+ R(d,x+40,b-82,20,22);for(let i=0;i<4;i++)R(l,x+40+i*6,b-82,2,22);R(l,x+38,b-84,24,3);
+ R(s,x+42,b-96,16,12);R('#fff1cf',x+46,b-95,8,9);R(d,x+49,b-93,1,4);R(d,x+49,b-90,3,1);R(l,x+41,b-97,18,2);
+ dome(R,d,x+50,b-97,8,15);R(l,x+45,b-108,1,10);R(l,x+48,b-117,4,7);R(l,x+49,b-122,2,5)}
+function abbey(R,x,b){const s='#5d336e',l='#8a5183';R(s,x,b-40,14,40);R(l,x,b-40,2,40);R(s,x+3,b-46,3,6);R(s,x+10,b-43,4,3);
+ R(s,x+14,b-24,56,24);for(let i=0;i<5;i++){R('#e57a72',x+18+i*10,b-16,5,16);dome(R,'#e57a72',x+20+i*10+.5,b-16,3,4)}
+ R(s,x+66,b-52,18,52);R(l,x+66,b-52,2,52);R(s,x+66,b-58,4,6);R(s,x+79,b-55,5,3);R('#e57a72',x+72,b-44,6,14);dome(R,'#e57a72',x+75,b-44,3,5);R(s,x+84,b-18,16,18);R(s,x+84,b-23,6,5)}
+function build(){
+ S=innerWidth>900?3:2;W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);cv.width=W;cv.height=H;
+ const rnd=rng(7),winter=[12,1,2].includes(lon().month),gy=H-34;
+ sky=mk(W,H,(R,x)=>{const cols=['#3a1f63','#4b2468','#64296e','#842f72','#a93b72','#cb4e6d','#e6696a','#f58a68','#ffab6b','#ffc77d'];const top=gy;cols.forEach((k,i)=>{const y=i*top/10,h=top/10+1;R(k,0,y,W,h);if(i)for(let d=0;d<3;d++)for(let a=d%2;a<W;a+=2+d)R(cols[i-1],a,y+d*2,1,1)});
+  for(let i=0;i<W/5;i++)R('#fff',rnd()*W,rnd()*H*.35,1,1);
+  const cx=W*.78,cy=gy-105;x.fillStyle='#ffe7a8';for(let y=-15;y<15;y++){const w=Math.round(Math.sqrt(225-y*y));x.fillRect(cx-w|0,cy+y|0,w*2,1)}});
+ far=mk(900,170,(R)=>{for(let a=0;a<900;a++){const h=34+10*Math.sin(a*Math.PI/225)+6*Math.sin(a*Math.PI/90+1);R('#a14a7d',a,170-h,1,h);const k=20+8*Math.sin(a*Math.PI/150+2);R('#87407a',a,170-k,1,k)}});
+ mid=mk(760,170,(R)=>{const b=170;let a=0;while(a<760){const w=14+rnd()*20|0,h=16+rnd()*26|0;R('#74407c',a,b-h,w,h);R('#74407c',a+3,b-h-4,3,4);for(let y=b-h+4;y<b-4;y+=6)for(let q=a+3;q<a+w-3;q+=5)if(rnd()<.35)R('#ffb870',q,y,2,3);a+=w}
+  townHall(R,40,b);abbey(R,490,b);
+  R('#5a3272',236,b-112,34,112);R('#7d4a88',236,b-112,4,112);R('#5a3272',242,b-120,22,8);R('#5a3272',250,b-126,8,6);for(let y=b-106;y<b;y+=6)for(let q=243;q<266;q+=5)R(rnd()<.45?'#ffd27a':'#46255f',q,y,3,3);
+  R('#643878',330,b-64,54,64);dome(R,'#643878',357,b-64,27,17);R('#8a5488',330,b-64,54,2);for(let q=335;q<380;q+=9){R('#ffc774',q,b-52,4,9);R('#ffc774',q,b-34,4,9)}
+  R('#6b3b7b',670,b-90,7,90);R('#8a5488',668,b-92,11,3)});
+ near2=mk(600,90,(R)=>{const b=90;for(let i=0;i<12;i++){const a=i*50,k=i%3?'#7c2c45':'#8d3548',lit=rnd()<.6;R(k,a,b-46,50,46);for(let y=b-44;y<b;y+=4)for(let q=a+(y%8?2:5);q<a+50;q+=8)R('#6a233f',q,y,3,1);
+   for(let y=0;y<14;y++)R('#3e2350',a,b-60+y,50,1);R('#533063',a,b-60,50,2);R('#5c2140',a+40,b-72,9,14);R('#c06a50',a+41,b-75,3,3);R('#c06a50',a+45,b-75,3,3);if(winter){R('#f3eaf5',a,b-62,40,3);R('#f3eaf5',a+6,b-59,7,1)}
+   const wn=(q,y,w,h,on)=>{R('#ead2c0',q-1,y-1,w+2,h+2);R(on?'#ffd884':'#3b2a5c',q,y,w,h);R('#ead2c0',q+w/2,y,1,h);R('#ead2c0',q,y+h/2,w,1)};wn(a+6,b-40,11,12,lit);wn(a+30,b-40,11,12,rnd()<.4);wn(a+24,b-19,17,13,!lit||rnd()<.5);
+   R('#ead2c0',a+6,b-22,11,22);R(['#1f5fd6','#ffc93c','#2b8a78'][i%3],a+7,b-20,9,20);R('#fff',a+9,b-18,5,4)}});
+}
+const OWL=['..ww....ww..','..wggggggw..','.wggggggggw.','.gwwwggwwwg.','.gwkwggwkwg.','.gwwwbbwwwg.','..ggwbbwgg..','.gwwwwwwwwg.','ggwgwwgwwwgg','ggwwwgwwgwgg','ggwgwwwgwwgg','.gwwwgwwwwg.','..gwwwwwwg..','...bb..bb...'],OC={w:'#fff6ea',g:'#b9772f',k:'#2a1238',b:'#ffc93c'};
+const R=(col,a,b,w,h)=>{c.fillStyle=col;c.fillRect(Math.round(a),Math.round(b),w,h)};
+function txt(s,x,y,sz,col){c.font=`700 ${sz}px "Pixelify Sans",monospace`;c.fillStyle=col;c.fillText(s,Math.round(x),Math.round(y))}
+function bus(x,b,t){const B='#2f72ee',D='#1a4bab',L='#76a8ff',P='#fff6ea',K='#2a1238',G='#ffe08c',w=126,y=b-78;
+ R('#1c0d2a88',x+4,b-2,w,4);R(K,x-1,y+2,w+2,70);R(K,x+2,y,w-4,3);R(B,x,y+3,w,68);R(L,x+3,y+1,w-6,3);R(D,x,y+62,w,9);
+ R(P,x,y+31,w,6);R('#ffc93c',x,y+37,w,2);
+ const sk=['#e8b48c','#8d5a3c','#f1c9a5','#6b4028','#d79a6e'],hat=['#4b2468','#d63f6c','#2b8a78','#fff6ea','#2a1238'];
+ for(let i=0;i<7;i++){const q=x+5+i*16;R(K,q-1,y+9,15,19);R(G,q,y+10,13,17);if(i!==5){R(sk[i%5],q+4,y+16,6,7);R(hat[i%5],q+3,y+14,8,3);R(hat[(i+2)%5],q+2,y+22,10,5)}R('#fff8',q+1,y+10,2,17)}
+ for(let i=0;i<5;i++){const q=x+5+i*16;R(K,q-1,y+42,15,17);R(G,q,y+43,13,15);if(i%2===0){R(sk[(i+3)%5],q+4,y+47,6,7);R(hat[(i+1)%5],q+3,y+45,8,3);R(hat[(i+3)%5],q+2,y+53,10,5)}R('#fff8',q+1,y+43,2,15)}
+ R(K,x+85,y+41,15,30);R('#bfe0ff',x+86,y+42,6,27);R('#bfe0ff',x+93,y+42,6,27);
+ R(K,x+103,y+41,23,20);R('#bfe0ff',x+104,y+42,22,17);R(sk[2],x+111,y+47,7,7);R(K,x+110,y+45,9,3);R(D,x+109,y+54,11,5);R(K,x+121,y+52,2,7);
+ R(K,x+117,y+9,9,19);R('#bfe0ff',x+118,y+10,8,17);
+ R(K,x+30,y+30,56,9);txt('CITY CENTRE',x+32,y+37,8,'#ffc93c');
+ R('#fff3b0',x+w-3,y+62,4,5);c.fillStyle='#fff3b033';c.beginPath();c.moveTo(x+w,y+64);c.lineTo(x+w+60,b-6);c.lineTo(x+w+60,b+4);c.lineTo(x+w,y+68);c.fill();R('#ff5a5a',x-1,y+60,2,6);
+ for(const q of[24,100]){const cx=x+q,cy=b-7;for(const[rr,k]of[[10,K],[8,'#3f3150'],[4,'#c9bfd4']])for(let j=-rr;j<rr;j++){const v=Math.round(Math.sqrt(rr*rr-j*j));R(k,cx-v,cy+j,v*2,1)}const an=t*9;R(K,cx+Math.cos(an)*3-1,cy+Math.sin(an)*3-1,2,2)}}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let t0=0,pos=0,sp=0,flakes=[...Array(46)].map((_,i)=>[Math.random(),Math.random(),i%3+1]);
+function strip(k,off,y){let x=-(off%k.width);for(;x<W;x+=k.width)c.drawImage(k,Math.round(x),Math.round(y))}
+function draw(ms){const dt=Math.min(.05,(ms-t0)/1000||0);t0=ms;const go=view==='play'?(open?70:120):view==='home'?26:14;sp+=(go-sp)*Math.min(1,dt*2);if(!calm.matches)pos+=sp*dt;const gy=H-34,t=pos/26,T=calm.matches?0:ms/1000;
+ c.drawImage(sky,0,0);strip(far,pos*.08,gy-170-12);strip(mid,pos*.22+(W<260?0:0),gy-170);strip(near2,pos*.6,gy-90+4);
+ R('#8b7a94',0,gy+2,W,6);R('#b7a6bb',0,gy+2,W,1);R('#453350',0,gy+8,W,26);R('#5a4566',0,gy+8,W,1);for(let a=-(pos%26);a<W;a+=26)R('#e8d9c0',a,gy+22,13,2);
+ for(let a=-(pos*1%170)+60;a<W;a+=170){R('#2a1238',a,gy-66,2,72);R('#2a1238',a-6,gy-66,8,2);R('#ffe9a8',a-8,gy-64,6,4)}
+ bus(Math.max(-22,Math.min(W*.5-90,W-190)),gy+20+(sp>40&&Math.sin(T*22)>.5?1:0),t);
+ const ox=Math.min(W-26,W*.5+94),py=gy+30;R('#2a1238',ox+5,py-50,3,50);R('#2a1238',ox-3,py-52,20,14);R('#ffc93c',ox-2,py-51,18,12);R('#2a1238',ox+1,py-47,12,5);R('#ffc93c',ox+3,py-46,2,2);R('#ffc93c',ox+9,py-46,2,2);
+ const oy=py-66+(Math.sin(T*3)>.92?-1:0),bl=T%4>3.85;OWL.forEach((row,j)=>[...row].forEach((k,i)=>{if(OC[k])R(k==='k'&&bl?'#b9772f':OC[k],ox+1+i,oy+j,1,1)}));
+ const el=$('say');el.hidden=view==='res';if(el.textContent!==say)el.textContent=say;el.style.left=Math.min(innerWidth-8,(ox+22)*S)+'px';el.style.top=(py-70)*S+'px';
+ if([12,1,2].includes(new Date().getMonth()+1))for(const f of flakes){if(!calm.matches){f[1]+=dt*.03*f[2];f[0]-=dt*sp*.0004*f[2];if(f[1]>1)f[1]=0;if(f[0]<0)f[0]=1}R('#fff',f[0]*W,f[1]*H,f[2]>2?2:1,f[2]>2?2:1)}
+}
+let lf=0;const loop=ms=>{if(ms-lf>30){lf=ms;draw(ms)}requestAnimationFrame(loop)};
+build();addEventListener('resize',build);requestAnimationFrame(loop);
+sndUI();
+const boot=async d=>{home();await load(today());past();const seen=d?.g?.ids||[];for(const n of new Set(seen.filter(k=>typeof k==='string').map(k=>+k.slice(1).split('-')[0])))await load(n);if(seen.some(k=>!Q.has(k)))return;if(d&&d.g&&d.view==='play'){g=d.g;show('play');g.log.length<7?ask():results()}else if(d&&d.g&&d.view==='res'){g=d.g;results()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({g,view}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+ "day": 5,
+ "questions": [
+  {
+   "t": "Letter B",
+   "q": "Name an area, town or village in the Leeds district beginning with B.",
+   "a": [
+    "Beeston;Bramley;Burley",
+    "Belle Isle;Burmantofts;Boston Spa;Bramhope",
+    "Bardsey;Beckett Park;Beeston Hill;Bramham",
+    "Barwick-in-Elmet|barwick;Black Moor;Beck Hill",
+    "Buslingthorpe;Blenheim;Burley Park"
+   ]
+  },
+  {
+   "t": "Over the border",
+   "q": "Name a West Yorkshire town or city outside the Leeds district.",
+   "a": [
+    "Bradford;Wakefield;Huddersfield;Halifax",
+    "Dewsbury;Castleford;Pontefract;Keighley;Batley;Ilkley",
+    "Hebden Bridge;Brighouse;Todmorden;Holmfirth;Bingley;Shipley;Cleckheaton;Ossett;Normanton;Haworth;Saltaire",
+    "Mirfield;Featherstone;Heckmondwike;Elland;Sowerby Bridge;Baildon;Knottingley;Hemsworth;Liversedge;Horbury;Birstall;Queensbury",
+    "Silsden;South Elmsall;South Kirkby;Mytholmroyd;Meltham;Slaithwaite;Marsden;Denholme;Cullingworth;Ripponden;Kirkburton;Birkenshaw;Gomersal"
+   ]
+  },
+  {
+   "t": "Meanwhile, in the Woolpack",
+   "q": "Name the surname of a family or character in Emmerdale, past or present.",
+   "a": [
+    "Dingle",
+    "Tate;Sugden",
+    "Sharma;King;Barton;Windsor;Thomas;Glover",
+    "White;Macey;Spencer;Gallagher;Taylor;Skilbeck;Hope;Milligan;Fletcher;Blackstock;Metcalfe",
+    "Merrick;Pearson;Bates;Lambert;Reynolds;Daggert;Dawson;Mowlam;Wylde;Bartlett;Brearly;Wilks;Feldmann;Glendenning;Kirk;Addyman;Potts;Turner;Pollard;Harker;Goskirk"
+   ]
+  },
+  {
+   "t": "Na na na",
+   "q": "Name a Kaiser Chiefs song.",
+   "a": [
+    "Ruby;I Predict a Riot",
+    "Oh My God;Everyday I Love You Less and Less;Never Miss a Beat;The Angry Mob",
+    "Modern Way;Coming Home;Everything Is Average Nowadays;Love's Not a Competition (But I'm Winning)|loves not a competition;Na Na Na Na Naa|na na na na na;Good Days Bad Days",
+    "Parachute;Little Shocks;Hole in My Soul;Meanwhile Up in Heaven;Falling Awake;Man on Mars;Kinda Girl You Are;On the Run;Ruffians on Parade;Record Collection;People Know How to Love One Another;Golden Oldies;How 2 Dance|how to dance;Jealousy;Highroyds;Bows & Arrows;Heat Dies Down",
+    "Saturday Night;You Can Have It All;Team Mate;Caroline, Yes;Born to Be a Dancer;What Did I Ever Give You?;Time Honoured Tradition;Retirement;Thank You Very Much;My Kind of Guy;Learnt My Lesson Well;I Can Do It Without You;Try Your Best;Boxing Champ;Addicted to Drugs;Half the Truth;Zombie Prom;Cannons;Misery Company;Take My Temperature"
+   ]
+  },
+  {
+   "t": "The Otley Run",
+   "q": "Name a pub or bar on the Otley Run pub crawl, past or present.",
+   "a": [
+    "The Skyrack|skyrack;The Original Oak|original oak|the oak;The Box|box",
+    "Woodies;Hyde Park|hyde park pub;Headingley Taps|taps",
+    "Three Horseshoes;The New Inn;The Library;The Packhorse|pack horse;Dry Dock",
+    "The Eldon;The Fenton;Arc;Strawberry Fields",
+    "The Cuthbert Brodrick|cuthbert brodrick;Lounge Bar|the lounge;Trio"
+   ]
+  },
+  {
+   "t": "Get it down you",
+   "q": "Name a food or drink product from Yorkshire.",
+   "a": [
+    "Yorkshire pudding|yorkshire puddings|yorkshires;Yorkshire Tea",
+    "Wensleydale|wensleydale cheese;Parkin|yorkshire parkin;Rhubarb;Henderson's Relish|hendersons;Kit Kat|kitkat",
+    "Pontefract cakes|pontefract cake;Tetley's|tetleys bitter;Quality Street;Terry's Chocolate Orange|chocolate orange|terrys;Black Sheep|black sheep ale|black sheep bitter;Liquorice;Smarties;Seabrook crisps|seabrook|seabrooks;Fat Rascal|fat rascals|bettys fat rascal;John Smith's;Fish and chips;Jelly Babies;Aero;Rolo",
+    "Theakston|theakstons|old peculier;Timothy Taylor's|landlord|timothy taylor landlord;Samuel Smith's|sam smiths;Curd tart|yorkshire curd tart;Aunt Bessie's;Haribo;York ham;Swaledale|swaledale cheese;Harrogate Spring Water|harrogate water;Yorkshire Crisps;Taylors coffee|taylors of harrogate;Yorkie;Liquorice Allsorts|bassetts allsorts;Fruit Pastilles",
+    "Harrogate Toffee|farrahs toffee|farrahs;Dock pudding;Ribblesdale|ribblesdale cheese;Barnsley chop;Wilfra tart|wilfra cakes;Yorkshire Blue;Coverdale;Masham Ale;Pikelets|pikelet;Dandelion and burdock|fitzpatricks;Whitby kippers|kippers;Whitby crab;Polo mints|polo;Matchmakers"
+   ]
+  },
+  {
+   "t": "Talk proper",
+   "q": "Name a Yorkshire dialect word or phrase.",
+   "a": [
+    "Ey up|ay up|eh up|ey up;Nowt;Owt",
+    "Reyt|reight;Ta;Summat;Ginnel;Love|luv;Now then|nah then;Aye",
+    "Snicket;Mardy;Spice;Chuffed;Appen|happen;Nesh;Lass;Lad;Bray;Tha|thee;Ta ra|tara;Breadcake|bread cake;Si thi|sithee|see thee;Flippin eck|flipping heck|by eck|ecky thump;Lug|lugs|lug oil",
+    "Chelp;Mithering|mither;Faffing|faff;Clarty;Jiggered;Laiking|laik|lakin|laikin;Beck;Middlin|fair to middling|middling;Gip|gipping;Mash;Nobbut;Be reyt|itll be reyt|itll be right;Lop;Teacake;Sen|thissen|mesen;Snap;Tyke;Bairn;While;Chuck it down|siling|siling it down;Put wood in t'hole|put wood in thole|put wood in the hole",
+    "Thoil;Flaysome;Kali|kaylied;Gennel;Ligging|lig;Lowance;Maungy|mungy;Addle;Allus;Baht|on ilkla moor baht at;Fettle;Loiner;Skeg;Nithered;Mun;Gawp;Laith;Frame|frame thissen;Band;Gleg;Mullock;Capped;Chunter|chuntering;Bahn"
+   ]
+  }
+ ]
+}
