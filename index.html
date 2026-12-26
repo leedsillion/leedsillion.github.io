@@ -245,8 +245,8 @@ const IDLE=['Now then.','Tick tock…','Go rarer!','Think local.','Is it raining
 
 /* ---------- matching ---------- */
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['’.!]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^the /,'').replace(/\bsaint\b/g,'st');
-const Q=new Map();const prep=(b,id)=>{Q.set(id,b);b.id=id;b.map=new Map();b.list=b.a.map(t=>t.split(';').map(x=>x.split('|')[0]).filter(x=>x&&!x.includes('?')));
- b.a.forEach((t,i)=>t.split(';').forEach(x=>{const[n,...al]=x.split('|');if(!n||n.includes('?'))return;
+const Q=new Map();const prep=(b,id)=>{Q.set(id,b);b.id=id;b.map=new Map();b.list=b.a.map(t=>t.split(';').map(x=>x.split('|')[0]).filter(Boolean));
+ b.a.forEach((t,i)=>t.split(';').forEach(x=>{const[n,...al]=x.split('|');if(!n)return;
   for(const k of[n,...al].map(norm))if(k&&!b.map.has(k))b.map.set(k,{n,i})}));
  if(b.sur)b.a.forEach((t,i)=>t.split(';').forEach(x=>{const n=x.split('|')[0],k=norm(n).split(' ').pop();if(k.length>2&&!b.map.has(k))b.map.set(k,{n,i})}))};BANK.forEach(prep);
 /* Dated sets: days/N.json holds ride N's seven questions (ride 1 = 26 Dec 2026). If one is missing, the bank above is used. */
@@ -314,7 +314,7 @@ $('bShare').onclick=async()=>{const sq=p=>p===100?'🦉':p>=85?'🟦':p>=60?'�
  const t=`Leedsillion ${g.mode==='practice'?'practice':'#'+g.n}: ${sum(g.log)}/700\n${g.log.map(l=>sq(l.p)).join('')}\n${$('dest').textContent}`;
  try{await navigator.clipboard.writeText(t);$('bShare').textContent='Copied'}catch{$('bShare').textContent="Couldn't copy"}};
 const practice=()=>start('practice',shuffle([...Q.keys()].filter(k=>typeof k==='number'||+k.slice(1).split('-')[0]<today()),Math.random).slice(0,7));
-const past=async()=>{const n=today(),p=[];for(let i=5;i<n;i++)p.push(i);for(const i of shuffle(p,Math.random).slice(0,5))await load(i)};
+const past=async()=>{const n=today(),p=[];for(let i=2;i<n;i++)p.push(i);for(const i of shuffle(p,Math.random).slice(0,5))await load(i)};
 $('bStart').onclick=async()=>{const n=today(),d=db.days[n];if(!d&&!(n in sets)){$('ans').focus();await load(n)}if(d){g={mode:'daily',n,ids:d.map(x=>x.q),log:d};results()}else start('daily',daily(n))};
 $('bAgain').onclick=()=>start('replay',g.ids);$('bPractice').onclick=$('bPrac2').onclick=practice;$('bHome').onclick=home;
 $('tiers').innerHTML=TIER.map((t,i)=>`<dt>${t}</dt><dd>${PTS[i]}</dd>`).join('');

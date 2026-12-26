@@ -2,25 +2,25 @@
  "day": 5,
  "questions": [
   {
-   "t": "Letter B",
-   "q": "Name an area, town or village in the Leeds district beginning with B.",
+   "t": "What's their name again?",
+   "q": "Name the nickname of an English football club.",
    "a": [
-    "Beeston;Bramley;Burley",
-    "Belle Isle;Burmantofts;Boston Spa;Bramhope",
-    "Bardsey;Beckett Park;Beeston Hill;Bramham",
-    "Barwick-in-Elmet|barwick;Black Moor;Beck Hill",
-    "Buslingthorpe;Blenheim;Burley Park"
+    "The Gunners|gunners;The Red Devils|red devils;The Whites|whites;Spurs;The Blues|blues;The Reds|reds",
+    "The Magpies|magpies;The Hammers|hammers;The Toffees|toffees;The Citizens|citizens|cityzens;The Foxes|foxes;The Seagulls|seagulls;The Villans|villans;The Eagles|eagles;Wolves;The Saints|saints;The Peacocks|peacocks;The Owls|owls;The Blades|blades",
+    "The Cottagers|cottagers;The Bees|bees;The Cherries|cherries;The Black Cats|black cats;The Canaries|canaries;The Hornets|hornets;The Potters|potters;The Baggies|baggies;The Clarets|clarets;The Rams|rams;The Tigers|tigers;The Terriers|terriers;The Tykes|tykes;The Bantams|bantams;The Lions|lions;The Hatters|hatters;The Tractor Boys|tractor boys;Pompey;The Trotters|trotters;The Royals|royals;The Addicks|addicks;The Robins|robins;The Seasiders|seasiders;The Latics|latics;Rovers;Boro",
+    "The Sky Blues|sky blues;The Hoops|hoops|superhoops;The Pilgrims|pilgrims;The Lilywhites|lilywhites;The Millers|millers;The Posh|posh;The Dons|dons;The Imps|imps;The Stags|stags;The Mariners|mariners;The Chairboys|chairboys;The Gills|gills;The Os|os;The Shrews|shrews;The Railwaymen|railwaymen;The Valiants|valiants;The Shakers|shakers;The Iron|iron;The Grecians|grecians;The Gulls|gulls;The Minstermen|minstermen;The Pirates|pirates|the gas|gas;The Cobblers|cobblers;The Saddlers|saddlers",
+    "The Shrimpers|shrimpers;The Shrimps|shrimps;The Cumbrians|cumbrians;The Brewers|brewers;The Silkmen|silkmen;The Glovers|glovers;The Spireites|spireites;The Cod Army|cod army|trawlermen;The Daggers|daggers;The Stones|stones;The Harriers|harriers;The Quakers|quakers;The Bluebirds|bluebirds;The Monkey Hangers|monkey hangers|poolies;The Shaymen|shaymen;The Shots|shots;The Cards|cards;The Bulls|bulls;The Dale|dale;The U's|us;Merry Millers;The Heed|heed;The Celt Army|celt army"
    ]
   },
   {
-   "t": "Over the border",
-   "q": "Name a West Yorkshire town or city outside the Leeds district.",
+   "t": "Guilty pleasures",
+   "q": "Name a reality or competition TV show shown in the UK.",
    "a": [
-    "Bradford;Wakefield;Huddersfield;Halifax",
-    "Dewsbury;Castleford;Pontefract;Keighley;Batley;Ilkley",
-    "Hebden Bridge;Brighouse;Todmorden;Holmfirth;Bingley;Shipley;Cleckheaton;Ossett;Normanton;Haworth;Saltaire",
-    "Mirfield;Featherstone;Heckmondwike;Elland;Sowerby Bridge;Baildon;Knottingley;Hemsworth;Liversedge;Horbury;Birstall;Queensbury",
-    "Silsden;South Elmsall;South Kirkby;Mytholmroyd;Meltham;Slaithwaite;Marsden;Denholme;Cullingworth;Ripponden;Kirkburton;Birkenshaw;Gomersal"
+    "Love Island;I'm a Celebrity|im a celeb|im a celebrity get me out of here;Big Brother|celebrity big brother;Strictly Come Dancing|strictly;The X Factor|x factor;Britain's Got Talent|bgt;The Traitors|traitors|celebrity traitors",
+    "Bake Off|great british bake off|gbbo;The Apprentice|apprentice;Married at First Sight|mafs;Gogglebox;Made in Chelsea;TOWIE|the only way is essex|only way is essex;MasterChef;Geordie Shore;Dragons' Den;Come Dine with Me;First Dates;Race Across the World;Gladiators;SAS: Who Dares Wins|sas who dares wins;RuPaul's Drag Race|drag race;The Voice|the voice uk;Dancing on Ice;The Masked Singer|masked singer;Love Is Blind;Too Hot to Handle",
+    "Ex on the Beach;The Circle;Naked Attraction;Four in a Bed;Hunted|celebrity hunted;The Great British Sewing Bee|sewing bee;The Great Pottery Throw Down|pottery throwdown;Taskmaster;Survivor;Pop Idol;Popstars|popstars the rivals;Fame Academy;Real Housewives of Cheshire|real housewives;Below Deck;Selling Sunset;Keeping Up with the Kardashians|the kardashians|kardashians;Britain's Next Top Model|next top model;Wife Swap;Supernanny;Gordon Ramsay's Kitchen Nightmares|kitchen nightmares;Hell's Kitchen;The Biggest Loser|biggest loser;The Island with Bear Grylls|the island;Celebs Go Dating;The Bachelor;Glow Up;Interior Design Masters;Beast Games;Squid Game: The Challenge|squid game;Destination X;Junior Bake Off;Ninja Warrior UK|ninja warrior",
+    "The Jump;Splash!|splash;Tumble;Got to Dance;Beauty and the Geek;Shipwrecked;Ladette to Lady;Faking It;The Salon;Eden;Castaway|castaway 2000;The Mole;Celebrity Love Island;Extreme Makeover;10 Years Younger;How Clean Is Your House?|how clean is your house;Brat Camp;The Valleys;Desperate Scousewives;Perfect Match;The Ultimatum;Rhythm + Flow|rhythm and flow;Rise and Fall;The Bridge;The Fortune Hotel|fortune hotel;Alone;Britain's Best Home Cook|best home cook;Great British Menu;MasterChef: The Professionals|the professionals;Bear Hunt|celebrity bear hunt;Celebrity SAS|celebrity sas who dares wins;Scared of the Dark",
+    "Space Cadets;There's Something About Miriam;Touch the Truck;Celebrity Wrestling;Celebrity Fit Club;The Farm;Back to Reality;Shattered;The Murder Game;Soapstar Superstar;Just the Two of Us;Only Fools on Horses;Strictly Dance Fever;Dancing on Wheels;Your Face Sounds Familiar;Stars in Their Eyes;Let It Shine;Over the Rainbow;Any Dream Will Do;How Do You Solve a Problem Like Maria?|how do you solve a problem like maria;I'd Do Anything|id do anything;Superstar;Tool Academy;Snog Marry Avoid?|snog marry avoid;Young, Dumb and Living Off Mum|young dumb and living off mum;Sun, Sex and Suspicious Parents|sun sex and suspicious parents;Coach Trip;Dinner Date;Take Me Out;The Undateables;Flirty Dancing;Eating with My Ex;Dating in the Dark"
    ]
   },
   {

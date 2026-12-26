@@ -1,0 +1,84 @@
+{
+ "day": 4,
+ "questions": [
+  {
+   "t": "It's coming home",
+   "q": "Name a footballer who has played for the Lionesses, England's women's team.",
+   "a": [
+    "Leah Williamson;Chloe Kelly;Lucy Bronze;Alessia Russo;Mary Earps;Lauren James",
+    "Beth Mead;Ella Toone;Ellen White;Jill Scott;Lauren Hemp;Hannah Hampton;Millie Bright;Fran Kirby;Rachel Daly;Michelle Agyemang;Keira Walsh;Georgia Stanway",
+    "Alex Scott;Kelly Smith;Steph Houghton;Alex Greenwood;Niamh Charles;Jess Carter;Nikita Parris;Bethany England|beth england;Demi Stokes;Lotte Wubben-Moy;Esme Morgan;Karen Carney;Eni Aluko;Toni Duggan;Karen Bardsley;Casey Stoney;Aggie Beever-Jones;Maya Le Tissier;Grace Clinton;Jess Park;Rachel Yankey;Faye White;Fara Williams;Hope Powell",
+    "Jordan Nobbs;Jodie Taylor;Laura Bassett;Claire Rafferty;Siobhan Chamberlain;Katie Chapman;Sue Smith;Carly Telford;Ellie Roebuck;Khiara Keating;Anna Moorhouse;Missy Bo Kearns;Katie Zelem;Laura Coombs;Lucy Staniforth;Abbie McManus;Rachel Brown|rachel brown-finnis;Anita Asante;Lianne Sanderson;Jade Moore;Izzy Christiansen;Mel Lawley;Gemma Davison;Katie Robinson;Lucia Kendall;Laura Blindkilde Brown;Ruby Mace;Millie Turner",
+    "Sheila Parker;Carol Thomas;Gillian Coultard;Karen Walker;Kerry Davis;Pauline Cope;Marieanne Spacey;Rachel Unitt;Emily Westwood;Jody Handley;Lindsay Johnson;Mary Phillip;Dunia Susi;Sophie Bradley;Gemma Bonner;Lucy Parker;Gabby George;Sandy MacIver;Jess Naz"
+   ],
+   "sur": 1
+  },
+  {
+   "t": "Cheeky takeaway",
+   "q": "Name a fast-food or takeaway chain you can find in the UK.",
+   "a": [
+    "McDonald's|maccies|maccy ds|mcdonalds;KFC;Burger King;Subway;Greggs;Domino's|dominos pizza",
+    "Nando's;Five Guys;Pizza Hut;Papa Johns;Taco Bell;Popeyes;Wingstop;Starbucks;Costa;Pret|pret a manger;Dunkin'|dunkin donuts;Krispy Kreme;Wimpy",
+    "German Doner Kebab|gdk;Leon;Itsu;Wasabi;Tortilla;Pepe's|pepes piri piri;Tim Hortons;Slim Chickens;Shake Shack;Chopstix;Yo! Sushi|yo sushi|yo;Upper Crust;West Cornwall Pasty Co|west cornwall pasty;Cooplands;Harry Ramsden's;Chicken Cottage;Dixy Chicken|dixy;Auntie Anne's;Chipotle;Wendy's;Jollibee;Morley's;Spudulike|spud u like;Kaspa's;Heavenly Desserts;Creams;Baskin Robbins;Ben & Jerry's|ben and jerrys;Millie's Cookies;Cinnabon;Rudy's",
+    "Archie's;Dave's Hot Chicken|daves;Sides;Barburrito;Favorite|favorite chicken;Sam's Chicken;Southern Fried Chicken|sfc;Fireaway|fireaway pizza;Caspian Pizza;Pizza GoGo;Perfect Pizza;Benugo;Poke House;Farmer J;Honest Burgers;Pizza Pilgrims;Franco Manca;Doner Shack;Wok to Walk;Sushi Daily;Bao;Crussh;Max Burgers|max;Carl's Jr;Chaiiwala;Karak Chaii;Little Dessert Shop;Kokoro;Pieminister;Cornish Bakery;The Pasty Shop;Boojum;Zambrero;Filli Cafe|filli",
+    "Little Chef;Ritazza;Poundbakery;Birds;Sayers;Bakers + Baristas|bakers and baristas;Muffin Break;Marugame Udon|marugame;Bubbleology;Gong Cha;Mooboo;T4;Yolé|yole;Rio's Piri Piri|rios;Roosters Piri Piri|roosters;Miss Millie's|miss millies;Bleecker;Patty & Bun|patty and bun;Black Bear Burger;Tasty African;Absurd Bird;Chilango;Benito's Hat;Unity Diner"
+   ]
+  },
+  {
+   "t": "The X Factor",
+   "q": "Name an act or judge from The X Factor UK.",
+   "a": [
+    "Simon Cowell;Cheryl|cheryl cole;One Direction|harry styles|louis tomlinson|niall horan|zayn malik|liam payne;Little Mix;Leona Lewis;Louis Walsh;Sharon Osbourne;Olly Murs;Jedward",
+    "JLS;Alexandra Burke;Dannii Minogue;Nicole Scherzinger;Tulisa;Gary Barlow;James Arthur;Joe McElderry;Matt Cardle;Rebecca Ferguson;Cher Lloyd;Wagner;Honey G;Sam Bailey;Rylan|rylan clark;Stacey Solomon;Nick Grimshaw;Rita Ora;Mel B;Shayne Ward;Diana Vickers;Dermot O'Leary|dermot;Kate Thornton",
+    "Ella Henderson;Fleur East;Ben Haenow;Louisa Johnson;Matt Terry;Rak-Su;Dalton Harris;Union J;Jahméne Douglas|jahmene;Marcus Collins;Misha B;Amelia Lily;Eoghan Quigg;Ray Quinn;Chico;Rhydian|rhydian roberts;Leon Jackson;Same Difference;Steve Brookstein;G4;Journey South;Robbie Williams;Ayda Field;Katie Waissel;Mary Byrne;Christopher Maloney;Kitty Brucknell;Janet Devlin;Aiden Grimshaw;Reggie 'n' Bollie|reggie and bollie;Danyl Johnson;Lucie Jones;Saara Aalto;Emily Middlemas;5 After Midnight;Stevi Ritchie;Andrea Faustini;Scarlett Lee;Grace Davies;Anthony Russell;Caroline Flack;Nicholas McDonald;Luke Friend;Tamera Foster",
+    "Lloyd Daniels;Jamie Archer|jamie afro;John & Edward|john and edward;Frankie Cocozza;Craig Colton;Johnny Robinson;Goldie Cheung;District3|district 3;Lucy Spraggan;Kye Sones;Carolynne Poole;MK1;Melanie Masson;Hannah Barrett;Rough Copy;Abi Alton;Sam Callahan;Kingsland Road;Jay James;Paul Akister;Lauren Platt;Only the Young;Che Chesterman;4th Impact;Lola Saunders;Mason Noise;Anton Stephans;Sean Miley Moore;Ryan Lawrie;Sam Lavery;Four of Diamonds;Kevin Davy White;Lloyd Macey;The Cutkelvins|cutkelvins;Sean and Conor Price;Matt Linnen;Holly Tandy;Brendan Murray;Acacia & Aaliyah|acacia and aaliyah;Rachel Adedeji;Kandy Rain;Miss Frank;Austin Drage;Ruth Lorenzo;Laura White;Daniel Evans;Girlband;Niki Evans;Beverley Trotman;Hope;Andy Williams|andy the binman;Brenda Edwards;Maria Lawson;Tabby Callaghan;Rowetta;Cassie Compton;Eton Road;The MacDonald Brothers|macdonald brothers;Ben Mills;Robert Allen;Belle Amie;FYD;Paije Richardson;TreyC Cohen;John Adeleye;Diva Fever;Nicolo Festa|nicolo;Storm Lee",
+    "2 Shoes|two shoes;Nu Vibe;The Risk;Rhythmix;Sami Brookes;Jonjo Kerr;James Michael;Futureproof;Alisha Bennett;Emily Nakanda;Kimberley Southwick;Conway Sisters|the conway sisters;Addictiv Ladies;Phillip Magee;Nicholas Dorsett;Chenai Zinyuku;Verity Keays;Roberta Howett;Voices With Soul;Ashley McKenzie;Dionne Mitchell;Unconventional;Bad Lashes;Scott Bruton;Stephanie Woods;Blonde Electra;Overload Generation;Chloe-Jasmine Whichello|chloe jasmine;Stereo Kicks;Bratavio;Gifty Louise;Relley C;Freddy Parker;Samantha Atkinson;Rai-Elle Williams;Armstrong Martins;Misunderstood;Danny Tetley;Janice Robinson;Bella Penfold;Molly Scott;Shan Ako;Giovanni Spano;United Vibe;Miss Dynamix"
+   ]
+  },
+  {
+   "t": "Away day",
+   "q": "Name a football ground in England, past or present.",
+   "a": [
+    "Old Trafford;Anfield;Wembley;Elland Road;Emirates Stadium|emirates|the emirates;Stamford Bridge",
+    "Etihad Stadium|etihad|the etihad;St James' Park|st james park;Tottenham Hotspur Stadium|spurs stadium;Villa Park;Goodison Park|goodison;London Stadium;Molineux;Selhurst Park;City Ground|the city ground;Craven Cottage;Hillsborough;Bramall Lane;Hill Dickinson Stadium|hill dickinson|bramley moore dock",
+    "King Power Stadium|king power;St Mary's;Amex Stadium|amex|the amex;Stadium of Light;Highbury;White Hart Lane;Upton Park|boleyn ground;Turf Moor;Carrow Road;Portman Road;Riverside Stadium|the riverside|riverside;Ewood Park;Pride Park;The Hawthorns|hawthorns;Vicarage Road;Fratton Park;Vitality Stadium|dean court;Gtech Community Stadium|gtech|brentford community stadium;Maine Road;Kenilworth Road;Loftus Road;The Den|den;St Andrew's;The Valley|valley;Ashton Gate;MKM Stadium|mkm|kc stadium|kcom;John Smith's Stadium|john smiths|mcalpine stadium|kirklees stadium;Valley Parade;Oakwell;Deepdale;Bloomfield Road",
+    "Roker Park;Ayresome Park;Filbert Street;The Dell|dell;Burnden Park;Highfield Road;Griffin Park;Bootham Crescent;Baseball Ground|the baseball ground;Boothferry Park;Brick Community Stadium|dw stadium|jjb stadium;Toughsheet Community Stadium|reebok stadium|university of bolton stadium|macron stadium;bet365 Stadium|britannia stadium|bet365;Home Park;Edgeley Park;Boundary Park;Prenton Park;Kassam Stadium|kassam;Madejski Stadium|madejski|select car leasing stadium;New York Stadium;Eco-Power Stadium|keepmoat stadium|keepmoat;Stadium MK;County Ground;Sincil Bank;Blundell Park;Field Mill;Meadow Lane;Gresty Road;Vale Park;Adams Park;London Road;Priestfield;Plough Lane;Brisbane Road;Coventry Building Society Arena|ricoh arena|cbs arena;Leeds Road;Victoria Ground;Goldstone Ground;Throstle Nest;Citadel|the citadel;Wetherby Road",
+    "The Hive|hive stadium;New Meadow;Gay Meadow;Spotland|crown oil arena;Gigg Lane;Moss Rose;Brunton Park;Holker Street;Globe Arena|mazuma stadium;Highbury Stadium;Crown Ground|wham stadium;Whaddon Road;Bescot Stadium|bescot;Pirelli Stadium|pirelli;Victoria Park;Glanford Park;Millmoor;Belle Vue;Saltergate;Layer Road;Underhill;Edgar Street;Memorial Stadium;Rodney Parade;Huish Park;Twerton Park;Broadfield Stadium;Roots Hall;Kingsmeadow;Joie Stadium;Leigh Sports Village;Springfield Park;Feethams;Bower Fold;The Shay|shay;Nethermoor|nethermoor park;LNER Community Stadium|york community stadium;New Lawn|the new lawn;Lamb Ground"
+   ]
+  },
+  {
+   "t": "Once upon a time",
+   "q": "Name a Disney or Pixar animated film.",
+   "a": [
+    "Frozen;The Lion King|lion king;Toy Story|toy story 2|toy story 3|toy story 4|toy story 5;Finding Nemo;Moana|moana 2;Cinderella;Aladdin",
+    "Snow White|snow white and the seven dwarfs;Beauty and the Beast;The Little Mermaid|little mermaid;Inside Out|inside out 2;Up;Cars|cars 2|cars 3;Monsters, Inc.|monsters inc;Tangled;The Incredibles|incredibles|incredibles 2;Coco;Zootopia|zootropolis|zootopia 2|zootropolis 2;Encanto;Bambi;Peter Pan;The Jungle Book|jungle book;Dumbo;Ratatouille;WALL-E|wall e|walle",
+    "Mulan;Lilo & Stitch|lilo and stitch;Pinocchio;Sleeping Beauty;Pocahontas;Hercules;Tarzan;101 Dalmatians|one hundred and one dalmatians|a hundred and one dalmatians;Big Hero 6;Brave;Finding Dory;Turning Red;Luca;Soul;A Bug's Life|bugs life;Lady and the Tramp;The Aristocats|aristocats;Alice in Wonderland;Robin Hood;The Princess and the Frog|princess and the frog;The Hunchback of Notre Dame|hunchback of notre dame;Winnie the Pooh;Monsters University;Bolt;Elemental;Wreck-It Ralph|wreck it ralph|ralph breaks the internet;Lightyear;Onward;Wish;Raya and the Last Dragon|raya;Elio;Frozen 2|frozen ii;Hoppers",
+    "The Emperor's New Groove|emperors new groove;The Sword in the Stone|sword in the stone;The Fox and the Hound|fox and the hound;The Rescuers|rescuers;Oliver & Company|oliver and company;Basil the Great Mouse Detective|the great mouse detective|great mouse detective;Treasure Planet;Atlantis|atlantis the lost empire;Brother Bear;Chicken Little;Meet the Robinsons;The Good Dinosaur|good dinosaur;Fantasia;The Black Cauldron|black cauldron;Strange World;A Goofy Movie|goofy movie;Dinosaur;Planes;The Rescuers Down Under|rescuers down under",
+    "Home on the Range;Fantasia 2000;Saludos Amigos;The Three Caballeros|three caballeros;Make Mine Music;Fun and Fancy Free;Melody Time;The Adventures of Ichabod and Mr. Toad|ichabod and mr toad;The Many Adventures of Winnie the Pooh;DuckTales the Movie|ducktales;The Tigger Movie|tigger movie;Return to Never Land;Piglet's Big Movie|piglets big movie;Pooh's Heffalump Movie|heffalump movie;Planes: Fire & Rescue|planes fire and rescue;Tinker Bell"
+   ]
+  },
+  {
+   "t": "Lights out",
+   "q": "Name a Formula 1 driver, past or present.",
+   "a": [
+    "Lewis Hamilton;Max Verstappen;Lando Norris;Michael Schumacher;George Russell",
+    "Charles Leclerc;Ayrton Senna;Fernando Alonso;Jenson Button;Sebastian Vettel;Oscar Piastri;Daniel Ricciardo;Carlos Sainz;Damon Hill;Nico Rosberg;David Coulthard;Niki Lauda;James Hunt;Alex Albon|alexander albon;Kimi Antonelli",
+    "Kimi Räikkönen;Mark Webber;Valtteri Bottas;Sergio Pérez|checo perez|checo;Pierre Gasly;Esteban Ocon;Lance Stroll;Nigel Mansell;Alain Prost;Jackie Stewart;Mick Schumacher;Rubens Barrichello;Felipe Massa;Eddie Irvine;Johnny Herbert;Martin Brundle;Yuki Tsunoda;Nico Hülkenberg;Kevin Magnussen;Romain Grosjean;Juan Pablo Montoya;Mika Häkkinen;Stirling Moss;Oliver Bearman|ollie bearman;Liam Lawson;Isack Hadjar;Franco Colapinto;Gabriel Bortoleto;Zhou Guanyu|guanyu zhou;Logan Sargeant;Nicholas Latifi;Nikita Mazepin;Ralf Schumacher;Jacques Villeneuve;Robert Kubica;Paul di Resta;Juan Manuel Fangio;Graham Hill;Jim Clark;Arvid Lindblad",
+    "Nyck de Vries;Jack Doohan;Daniil Kvyat;Antonio Giovinazzi;Marcus Ericsson;Brendon Hartley;Stoffel Vandoorne;Jolyon Palmer;Pascal Wehrlein;Pastor Maldonado;Heikki Kovalainen;Jarno Trulli;Giancarlo Fisichella;Nick Heidfeld;Takuma Sato;Kamui Kobayashi;Vitaly Petrov;Adrian Sutil;Timo Glock;Anthony Davidson;Jean Alesi;Gerhard Berger;Heinz-Harald Frentzen;Nelson Piquet;Emerson Fittipaldi;Mario Andretti;Jody Scheckter;John Surtees;Jack Brabham;Alan Jones;Keke Rosberg;Gilles Villeneuve;Mike Hawthorn;Jules Bianchi;Max Chilton;Will Stevens;Rio Haryanto;Jean-Éric Vergne|jean eric vergne;Sébastien Buemi;Bruno Senna;Jos Verstappen;Mika Salo;Olivier Panis;Allan McNish;Justin Wilson;Scott Speed;Christian Klien;Pedro de la Rosa",
+    "Jochen Rindt;Denny Hulme;Phil Hill;Alberto Ascari;Giuseppe Farina|nino farina;Riccardo Patrese;Thierry Boutsen;Ronnie Peterson;Jacky Ickx;Clay Regazzoni;Bruce McLaren;Dan Gurney;John Watson;Derek Warwick;Ivan Capelli;Alessandro Nannini;Taki Inoue;Pedro Diniz;Ricardo Rosset;Ukyo Katayama;Tora Takagi;Zsolt Baumgartner;Yuji Ide;Christijan Albers;Karun Chandhok;Narain Karthikeyan;Charles Pic;Esteban Gutiérrez;Giedo van der Garde;Lella Lombardi;François Cevert;Peter Collins;Jackie Oliver;Alexander Rossi;Roberto Merhi;Felipe Nasr;Marc Gené;Enrique Bernoldi;Antônio Pizzonia;Cristiano da Matta;Ralph Firman;Vitantonio Liuzzi;Jérôme d'Ambrosio;Lucas di Grassi;Marcus Winkelhock"
+   ],
+   "sur": 1
+  },
+  {
+   "t": "Salt and vinegar?",
+   "q": "Name something you could order at a British chippy.",
+   "a": [
+    "Fish|fish and chips|battered fish;Chips;Mushy peas|peas;Battered sausage|sausage;Curry sauce;Gravy",
+    "Cod;Haddock;Scraps|bits;Fishcake|fish cake;Pie|meat pie;Mars bar|battered mars bar|deep fried mars bar;Pickled onion;Scampi;Can of pop|pop|coke|fizzy drink;Chicken nuggets|nuggets;Chip butty|chip buttie;Pickled egg;Tartare sauce;Gherkin|wally;Burger|cheeseburger;Onion rings",
+    "Pea fritter;Spam fritter;Steak pie;Steak and kidney pie;Breadcake|bread cake|teacake|barm|bread roll;Plaice;Baked beans|beans;Haggis;Black pudding;Pineapple fritter;Kebab|doner|donner kebab;Saveloy;Calamari|squid;Cheesy chips|chips and cheese;Dandelion and burdock;Vimto;Chicken and mushroom pie;Pasty|cornish pasty;Prawns;Bread and butter;Ketchup|tomato sauce;Salt;Vinegar;Mayonnaise|mayo;Coleslaw;Halloumi;Fish butty|fish finger sandwich|fish sandwich;Potato scallop|scallop|potato fritter;Cheese and onion pie",
+    "Hake;Skate;Rock salmon|rock|huss|dogfish;Whiting;Pollock;Lemon sole|sole;Smack barm|smack barm pea wet;Pea wet;Rag pudding;Steak pudding|babby's yed;White pudding;Pizza crunch|deep fried pizza;Chip spice;Yorkshire fishcake;Roe|cod roe;Crab stick|crabstick;Rissole;Faggot;Banana fritter;Chicken;Hot dog;Tizer;Irn-Bru|irn bru;Ben Shaws;Brown sauce|chippy sauce;Mini fish;Wrap;Salad;Mug of tea|tea|pot of tea;Garlic sauce",
+    "Parmo;Pattie|hull pattie|patty;Savoury fritter;Orange chips;Pea mix;Half and half;Wigan kebab|pie barm;Split;Eel|jellied eels;Mussels;Whelks;Cockles;Sprats;Coley;Gurnard;Monkfish;Cod cheeks;Corned beef fritter;Scone fritter;Battered pigs in blankets|pigs in blankets;Creme egg|battered creme egg;Smoked haddock;Kipper;Manx"
+   ]
+  }
+ ]
+}

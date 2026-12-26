@@ -1,0 +1,83 @@
+{
+ "day": 3,
+ "questions": [
+  {
+   "t": "Big night out",
+   "q": "Name a bar in Leeds, open or closed.",
+   "a": [
+    "The Alchemist|alchemist;Slug and Lettuce;Revolution|revs|revolucion de cuba;Belgrave Music Hall|belgrave;Headrow House",
+    "Call Lane Social;Oporto;The Box|box;Bierkeller;Neon Cactus;Roxy Ball Room|roxy;NQ64;Be At One;Banyan;Tiki Hideaway;Pitcher & Piano|pitcher and piano;Popworld;Lost & Found|the lost and found;Viaduct Showbar|viaduct|the viaduct;Flight Club;White Cloth Hall",
+    "The Maven|maven;Jake's Bar|jakes|jakes bar and still;Brooklyn|brooklyn bar;Roland's;The Domino Club|domino;Smokestack;Sela|sela bar;North Bar;Sky Lounge;Angelica;Wapentake;Outlaws Yacht Club|outlaws;Mean Eyed Cat;Backroom;Nation of Shopkeepers;Water Lane Boathouse;Santiago;Northern Guitars;Dirty Martini;Bar Fibre|fibre;Queens Court;The New Penny|new penny",
+    "Wax Bar;Below Stairs;Galleria;Cuckoo;Behind Closed Doors;Power, Corruption and Lies|pcl;Distrikt;Farrands;Tabula Rasa;The Brunswick|brunswick;The Reliance|reliance;Milo;Norman|norman bar;Mook;Rita's;Hello Music Lounge;Doner Summer|döner summer;Verve;The Northern Market|northern market",
+    "Brownhill & Co|brownhill and co;The Brew Society|brew society;Azucar;Épernay|epernay champagne bar;Wire;Cielo Blanco;Rinse;Arts Cafe|arts;Baby Jupiter;Sandinista;Carpe Diem;Mojo"
+   ]
+  },
+  {
+   "t": "Bielsaball",
+   "q": "Name a player who played for Leeds United in the 2020–21 Premier League season.",
+   "a": [
+    "Kalvin Phillips;Patrick Bamford;Raphinha",
+    "Luke Ayling;Jack Harrison;Stuart Dallas;Illan Meslier;Liam Cooper;Mateusz Klich;Rodrigo|rodrigo moreno",
+    "Pablo Hernández;Ezgjan Alioski|gjanni alioski;Robin Koch;Tyler Roberts;Hélder Costa;Pascal Struijk;Diego Llorente",
+    "Kiko Casilla;Jamie Shackleton;Ian Poveda;Gaetano Berardi",
+    "Leif Davis;Niall Huggins"
+   ],
+   "sur": 1
+  },
+  {
+   "t": "Assemble!",
+   "q": "Name a superhero from Marvel or DC.",
+   "a": [
+    "Spider-Man|spiderman|spider man|peter parker|miles morales;Batman|bruce wayne;Superman|clark kent;Iron Man|ironman|tony stark;Hulk|bruce banner;Captain America|steve rogers;Thor;Wonder Woman|wonderwoman",
+    "Black Widow;Deadpool;Wolverine;The Flash|flash;Black Panther;Aquaman;Supergirl;Batgirl;Robin;Doctor Strange|dr strange;Ant-Man|antman;Captain Marvel;Hawkeye;Green Lantern;Catwoman;Scarlet Witch|wanda",
+    "Vision;Falcon;Winter Soldier|bucky|bucky barnes;Star-Lord|starlord|peter quill;Groot;Rocket|rocket raccoon;Gamora;Drax;Storm;Cyclops;Professor X|charles xavier;Jean Grey|phoenix;Rogue;Daredevil;The Punisher|punisher;Shang-Chi;Loki;Mister Fantastic|mr fantastic;Human Torch;The Thing|thing;Invisible Woman;Silver Surfer;Shazam;Nightwing;Cyborg;Green Arrow;She-Hulk;Moon Knight;Ms Marvel;Harley Quinn;War Machine;Beast;Quicksilver",
+    "Luke Cage;Jessica Jones;Iron Fist;Ghost Rider;Blade;Wasp|the wasp;Gambit;Nightcrawler;Iceman;Colossus;Mantis;Nebula;Valkyrie;Martian Manhunter;Black Canary;Starfire;Raven;Beast Boy;Swamp Thing;Blue Beetle;Kitty Pryde|shadowcat;Jubilee;Cable;Domino;Spider-Gwen|ghost spider|gwen stacy;Sentry;Yelena Belova|yelena;Shuri;Batwoman;Hawkgirl;Zatanna;Constantine;Adam Warlock;Namor;Red Hulk;Moon Girl;Ironheart|riri williams;Agent Venom|venom",
+    "Squirrel Girl;Booster Gold;Plastic Man;Animal Man;The Atom|atom;Hawkman;Doctor Fate|dr fate;Elongated Man;Metamorpho;Mister Terrific|mr terrific;Guy Gardner;Black Lightning;Static|static shock;Firestorm;The Question|question;Cloak and Dagger|cloak|dagger;Howard the Duck;Beta Ray Bill;Quasar;Nova;Hercules;Black Bolt;Medusa;Crystal;Karnak;Gorgon;Polaris;Havok;Banshee;Psylocke;Bishop;Forge;Angel|archangel;Longshot;Dazzler;Magik;Cannonball;Sunspot;Wonder Man;Tigra;Hellcat;Silk;Union Jack;Captain Britain;Speedball;Ms America|america chavez;Kate Bishop;Echo;White Tiger;Krypto;Robotman"
+   ]
+  },
+  {
+   "t": "What shall we do?",
+   "q": "Name somewhere in or near Leeds to go for fun, like bowling, cinema or games.",
+   "a": [
+    "Vue|vue cinema;Hollywood Bowl;Everyman|everyman cinema;Odeon|odeon thorpe park;Roxy Ball Room|roxy|roxy lanes",
+    "Junkyard Golf|junkyard golf club;Flight Club;Xscape|xscape castleford|snozone;Tropical World;Royal Armouries;Showcase|showcase cinema;Laser Zone|laserzone;Cineworld;Gravity|gravity trampoline park;Boom Battle Bar|boom;Electric Shuffle;Jump Inc;Escape Hunt|escape room|escape rooms",
+    "Hyde Park Picture House|picture house;Cottage Road Cinema|cottage road;The Great Escape Game|great escape;NQ64;Putt & Play|putt and play|the springs;The Hole in Wand|hole in wand;Pixel Bar;Go Ape|go ape temple newsam;Oxygen|oxygen freejumping;Tick Tock Unlock;Bierkeller;TeamSport|teamsport karting|team sport;Box Leeds|box;Kirkstall Leisure Centre;Elland Road|elland road tour;Karaoke",
+    "City Bloc|citybloc;The Depot|depot climbing;Leeds Wall|the leeds wall;Big Depot;Locked In Games|locked in;John Charles Centre|john charles aquatics centre;RA/ID|raid;Ninja Warrior|ninja warrior uk;Headingley Stadium|headingley;Middleton Park|bike park;Leeds Urban Bike Park|urban bike park;Leeds Dock wakeboarding|wake park|leeds dock;Pole Position|pole position karting;Lineham Farm;Stockeld Park",
+    "Rothwell Leisure Centre;Yeadon Sailing Centre|yeadon tarn sailing;Middleton Railway;Leeds Sailing and Activity Centre"
+   ]
+  },
+  {
+   "t": "Zig-a-zig-ah",
+   "q": "Name a British or Irish boy band or girl group.",
+   "a": [
+    "One Direction|1d;Spice Girls;Take That;Little Mix;Westlife;Girls Aloud",
+    "JLS;Boyzone;The Saturdays;Sugababes;The Wanted;Blue;Steps;S Club 7|s club;Busted;McFly;Five|5ive;All Saints;Atomic Kitten;FLO",
+    "East 17;Bananarama;Union J;The Vamps;Liberty X;B*Witched|bwitched;Eternal;Hear'Say|hearsay;A1;911;Bros;The Script;Rixton;Mis-Teeq|misteeq;Another Level;Honeyz;Bay City Rollers;New Hope Club;Hometown;Lawson;BoyzLife;StooShe|stooshe",
+    "Rak-Su;Cleopatra;Damage;Ultra;Collabro;The Nolans;Bad Boys Inc;Worlds Apart;Let Loose;Fierce;The 411;Girl Thing;Triple 8;D-Side;Mero;M.O|mo;Neon Jungle;Parade;Four of Diamonds;Wonderland;Say Now;District3|district 3;Kaleidoscope;BBMak;Point Break",
+    "Hepburn;Precious;Vanilla;Thunderbugs;Dum Dums;North and South;Upside Down;Gemini;OTT;Bellefire;Boom!;Ultimate Kaos;Scooch;allSTARS*|allstars;Fe-Nix"
+   ]
+  },
+  {
+   "t": "Go for gold",
+   "q": "Name a sport or event at the Summer Olympics.",
+   "a": [
+    "Football;Swimming;Athletics|running|track;Gymnastics;Tennis;100m|100 metres|sprint|sprinting;Cycling;Boxing",
+    "Diving;Rowing;Basketball;Hockey;Long jump;High jump;Javelin;Marathon;Volleyball;Badminton;Table tennis|ping pong;Judo;Golf;Hurdles;Relay;Weightlifting;Skateboarding;Surfing",
+    "Archery;Fencing;Handball;Water polo;Sailing;Rugby sevens|rugby 7s|rugby;Taekwondo;Triathlon;Shot put;Discus;Pole vault;Hammer throw|hammer;Triple jump;Decathlon;Heptathlon;BMX;Beach volleyball;Climbing|sport climbing;Canoeing|canoe;Kayaking|kayak;Wrestling;Shooting;Equestrian|horse riding|show jumping;Steeplechase;Trampoline|trampolining;Breaking|breakdancing;Cricket;Softball;Baseball;Karate;Synchronised swimming|artistic swimming;Butterfly;Breaststroke;Backstroke;Freestyle;Dressage;Mountain biking",
+    "Modern pentathlon|pentathlon;Keirin;Madison;Omnium;Race walk|walking|race walking;Rhythmic gymnastics;Pommel horse;Uneven bars|asymmetric bars;Rings;Balance beam|beam;Vault;Floor exercise|floor;Parallel bars;Canoe slalom|slalom;Eventing;Greco-Roman wrestling|greco roman;Épée|epee;Sabre;Foil;Open water swimming|marathon swimming;Medley|individual medley;Team pursuit;Time trial;Squash;Flag football;Lacrosse;3x3 basketball|3 on 3 basketball;Windsurfing",
+    "Tug of war;Kite foiling|formula kite|kitesurfing;Skeet|skeet shooting;Trap|trap shooting;Kayak cross;Polo;Croquet;Jeu de paume|real tennis;Coxless pairs;Coxed eights|eights;Double sculls;Single sculls|sculls;Kata;Kumite;Horizontal bar|high bar;Rapid fire pistol;Points race;Rackets"
+   ]
+  },
+  {
+   "t": "Bags for life",
+   "q": "Name a high-street shop you could find in Leeds, now or in the past.",
+   "a": [
+    "Primark;H&M|h and m|hm;Zara;Boots;Next;JD Sports|jd;Marks & Spencer|marks and spencer|m and s|m&s",
+    "River Island;Topshop|topman;New Look;TK Maxx;John Lewis;Superdrug;Urban Outfitters;Lush;Apple|apple store;Waterstones;HMV;Sports Direct;Harvey Nichols|harvey nicks;Bershka;Pull & Bear|pull and bear;Sephora;Debenhams;House of Fraser;WHSmith|wh smith|smiths",
+    "Mango;Hollister;Stradivarius;Schuh;Foot Locker;Size?|size;Uniqlo;Clarks;The Body Shop|body shop;Claire's|claires accessories;Accessorize|monsoon;Office;Dr Martens;Levi's;Superdry;Victoria's Secret;Anthropologie;Arket;COS;& Other Stories|and other stories;Weekday;Flannels;Jo Malone;Rituals;Space NK;Pandora;Swarovski;Wilko;Poundland;Argos;Ryman;Søstrene Grene|sostrene grene;Flying Tiger|tiger;Oliver Bonas;Miss Selfridge;BHS;Woolworths;GAP;Vans;Skechers;Deichmann;Lego|lego store;The Entertainer;Game;Nike;Adidas;Card Factory;Holland & Barrett|holland and barrett;The Works;B&M|b and m;Zara Home;Kurt Geiger;All Saints;Fat Face;White Stuff;Whistles;Reiss;Hobbs;Jigsaw",
+    "Louis Vuitton;Vivienne Westwood;Mulberry;Paul Smith;Molton Brown;Neom;Penhaligon's;Thomas Sabo;Fossil;Kiko|kiko milano;Bravissimo;Boux Avenue;Ann Summers;Radley;Russell & Bromley|russell and bromley;Charles Tyrwhitt;T.M. Lewin|tm lewin;Moss|moss bros;Forbidden Planet;Travelling Man;Build-A-Bear|build a bear;Muji;Ted Baker;Karen Millen;Coast;Oasis;Warehouse;Republic;Blacks;Trespass;Cotswold Outdoor;The North Face|north face;Rohan;Hotel Chocolat;Whittard;Thorntons;Berry's|berrys jewellers;Boodles;H Samuel;Ernest Jones;Beaverbrooks;Goldsmiths",
+    "Jumbo Records|jumbo;Crash Records|crash;Schofields;Lewis's|lewiss;C&A|c and a;Borders;Virgin Megastore;Allders;Habitat;Athena;Our Price;Tammy Girl;Tower Records;Zavvi;Dixons;Hip|hip store;Welcome|welcome skate store;Blue Rinse;Phillip Stoner;Rox;Chimp;Ryan Vintage|ryans vintage"
+   ]
+  }
+ ]
+}

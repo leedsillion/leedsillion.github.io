@@ -1,0 +1,83 @@
+{
+ "day": 2,
+ "questions": [
+  {
+   "t": "Flat white, please",
+   "q": "Name a cafe, coffee shop or tea room in Leeds. Chains count.",
+   "a": [
+    "Starbucks;Costa|costa coffee;Greggs;Caffè Nero|nero|cafe nero;Pret|pret a manger",
+    "Bettys|bettys tea room;Laynes|laynes espresso;200 Degrees|200 degrees coffee;House of Koko|koko;92 Degrees|92 degrees coffee;Black Sheep Coffee;Gail's|gails bakery;Hyde Park Book Club|book club",
+    "La Bottega Milanese|bottega milanese|bottega;Fika North|fika;IF|if coffee|if brunch|if coffee bar|if up north;North Star|north star coffee;Olive & Rye|olive and rye;Mrs Atha's|mrs athas;Kapow Coffee|kapow;Heaney & Mill|heaney and mill;Moose Coffee|moose;Opposite Cafe|opposite;The Tiled Hall Cafe|tiled hall;Residence 74;Haute Dolci;Caffe Concerto;Just Grand|just grand vintage tearoom;Coffee#1|coffee 1;Esquires;Tim Hortons",
+    "Stage Espresso|stage espresso and brewbar|stage;Out of the Woods;Miles & Co|miles and co;Sociable Folk;The Clubhouse|clubhouse coffee;Sonder;Livett's;Loaf;Coffee on the Crescent;The Bowery|bowery;Mill Kitchen;Cha Lounge;Nesso;The Greenhouse;Farmhouse;Gray's|grays of rothwell;The Tiny Tea Room|tiny tea room;Vinyl Grounds",
+    "LeSon;Habitum;Kulture Coffee|kulture;Kofi & Co|kofi and co;Rabbit Hole Coffee|rabbit hole;Ethiopian Organic Coffee;Raw Coffee;Brown's Greens;Scoffs|little scoffs|big scoffs;The Brew Society|brew society"
+   ]
+  },
+  {
+   "t": "Top flight",
+   "q": "Name a football club that has played in the Premier League.",
+   "a": [
+    "Manchester United|man united|man utd|man u;Liverpool;Arsenal;Chelsea;Manchester City|man city;Leeds United|leeds;Tottenham Hotspur|spurs|tottenham",
+    "Everton;Newcastle United|newcastle;Aston Villa|villa;West Ham United|west ham;Leicester City|leicester;Wolves|wolverhampton wanderers|wolverhampton;Brighton|brighton and hove albion;Crystal Palace|palace;Nottingham Forest|forest|notts forest",
+    "Fulham;Burnley;Southampton;Bournemouth|afc bournemouth;Brentford;Sunderland;Sheffield United;Watford;Norwich City|norwich;Middlesbrough|boro;Blackburn Rovers|blackburn;Bolton Wanderers|bolton;Stoke City|stoke;Swansea City|swansea;West Brom|west bromwich albion|wba;Hull City|hull;Ipswich Town|ipswich;Luton Town|luton",
+    "Huddersfield Town|huddersfield;Cardiff City|cardiff;QPR|queens park rangers;Wigan Athletic|wigan;Portsmouth|pompey;Derby County|derby;Birmingham City|birmingham;Reading;Charlton Athletic|charlton;Sheffield Wednesday;Coventry City|coventry;Blackpool",
+    "Oldham Athletic|oldham;Swindon Town|swindon;Barnsley;Bradford City|bradford;Wimbledon"
+   ]
+  },
+  {
+   "t": "In my era",
+   "q": "Name a Taylor Swift song.",
+   "a": [
+    "Shake It Off;Love Story;Blank Space;Anti-Hero;Cruel Summer",
+    "You Belong with Me;Bad Blood;Look What You Made Me Do;22;Style;Cardigan;We Are Never Ever Getting Back Together|we are never getting back together;I Knew You Were Trouble;Wildest Dreams;Fortnight;The Fate of Ophelia;All Too Well;Karma",
+    "Lover;Delicate;August;Willow;Enchanted;Fearless;Bejeweled;ME!;Ready for It?;You Need to Calm Down;Opalite;Lavender Haze;Exile;The Man;Our Song;Red;Fifteen;Mine;Out of the Woods;Mean;I Can Do It with a Broken Heart;Down Bad;Gorgeous;Don't Blame Me;Getaway Car;Back to December;Betty;Father Figure;The Life of a Showgirl;Elizabeth Taylor",
+    "Champagne Problems;Marjorie;Mastermind;The Archer;Dear John;Long Live;Mirrorball;Tim McGraw;Teardrops on My Guitar;White Horse;New Romantics;Clean;End Game;Maroon;Is It Over Now?;Guilty as Sin?;So Long, London;Actually Romantic;Sparks Fly;Invisible String;My Tears Ricochet;Snow on the Beach;London Boy;Welcome to New York;Paper Rings;Begin Again;Everything Has Changed;Call It What You Want;Death by a Thousand Cuts",
+    "Ivy;Dorothea;Coney Island;Cowboy like Me;Epiphany;Seven;Hoax;This Is Me Trying;Mad Woman;Peace;Picture to Burn;Should've Said No;Change;Hey Stephen;Haunted;Innocent;Last Kiss;Ours;Holy Ground;State of Grace;Treacherous;Starlight;I Know Places;Dress;King of My Heart;Soon You'll Get Better;Cornelia Street;Right Where You Left Me;Clara Bow;The Black Dog;The Prophecy;Cassandra;Wi$h Li$t|wishlist|wish list;Eldest Daughter;Ruin the Friendship;Cancelled!;Honey"
+   ]
+  },
+  {
+   "t": "Table for two",
+   "q": "Name a restaurant in Leeds. Chains count.",
+   "a": [
+    "Nando's;Wagamama;Pizza Express;Five Guys;Zizzi",
+    "Dishoom;Bundobust;Turtle Bay;The Ivy|ivy asia;Tattu;Rudy's|rudys pizza;Aagrah;Pho;TGI Fridays|fridays;Franco Manca;The Alchemist|alchemist;Gaucho;Bill's;Las Iguanas;Cosy Club;Pizza Punks",
+    "Tharavadu;House of Fu;Stuzzi;Sukhothai;Ox Club;Browns;Zaap|zaap thai;Friends of Ham;Fazenda;Red's True Barbecue|reds true bbq|reds;Sky Lounge;Almost Famous;MEATliquor|meat liquor;Yard & Coop|yard and coop;Mowgli|mowgli street food;Flat Iron;San Carlo|flying pizza|san carlo flying pizza;Gino D'Acampo|ginos;Issho;Angelica;Crafthouse;Livin'Italy|livin italy;My Thai;Thai Aroy Dee;Trinity Kitchen;Nation of Shopkeepers",
+    "Zucco;Bavette;Cinnamon Kitchen;The Highland Laddie|highland laddie;The Swine Bistro|swine that dines|the swine that dines;Prashad;Kendells Bistro|kendells;Wen's;Empire Cafe;Dakota|dakota grill;Dastaan|dastaan leeds;Chef Jono at V&V|v and v|vice and virtue;Blue Sakura;Phranakhon;Teppanyaki;Eat Your Greens;The Smithfield|smithfield",
+    "Hern;Forde;Uyare|uyare by tharavadu;Oba Kitchen|oba kitchen and bar|oba;Arusuvai;The Whitehall|whitehall;TADA;Sushi Nakamura;Trattoria Il Forno|il forno;Hansa's|hansas;Salvo's|salvos;Brett's Fish Restaurant|bretts"
+   ]
+  },
+  {
+   "t": "Golden ball",
+   "q": "Name a footballer who has won the Ballon d'Or, men's or women's.",
+   "a": [
+    "Lionel Messi|leo messi;Cristiano Ronaldo|cr7;Harry Kane",
+    "Ronaldinho;Kaká;Zinedine Zidane;Luka Modrić;Ronaldo Nazário|r9|brazilian ronaldo|ronaldo nazario;Rodri;Ousmane Dembélé;Karim Benzema;Aitana Bonmatí;Alexia Putellas",
+    "Michael Owen;Kevin Keegan;George Best;Johan Cruyff;Luís Figo;Fabio Cannavaro;Bobby Charlton;Andriy Shevchenko;Rivaldo;George Weah;Megan Rapinoe;Roberto Baggio;Pavel Nedvěd;Franz Beckenbauer;Marco van Basten",
+    "Stanley Matthews;Denis Law;Eusébio;Michel Platini;Ruud Gullit;Gerd Müller;Lothar Matthäus;Ada Hegerberg;Hristo Stoichkov;Matthias Sammer;Jean-Pierre Papin;Paolo Rossi;Karl-Heinz Rummenigge;Lev Yashin;Alfredo Di Stéfano",
+    "Raymond Kopa;Luis Suárez Miramontes|luis suarez;Omar Sívori;Josef Masopust;Flórián Albert;Gianni Rivera;Oleg Blokhin;Allan Simonsen;Igor Belanov"
+   ],
+   "sur": 1
+  },
+  {
+   "t": "Mischief managed",
+   "q": "Name a character from Harry Potter.",
+   "a": [
+    "Harry Potter|harry;Ron Weasley|ron;Hermione Granger|hermione;Albus Dumbledore|dumbledore;Voldemort|lord voldemort|tom riddle;Hagrid|rubeus hagrid;Draco Malfoy|malfoy|draco;Severus Snape|snape",
+    "Ginny Weasley|ginny;Neville Longbottom|neville;Luna Lovegood|luna;Dobby;Sirius Black|sirius;Professor McGonagall|mcgonagall|minerva mcgonagall;Bellatrix Lestrange|bellatrix;Fred Weasley|fred;George Weasley|george;Hedwig;Dolores Umbridge|umbridge;Remus Lupin|lupin;Cedric Diggory|cedric",
+    "Cho Chang|cho;Mad-Eye Moody|moody|alastor moody|mad eye;Moaning Myrtle|myrtle;Lucius Malfoy|lucius;Molly Weasley;Arthur Weasley;Peter Pettigrew|wormtail|pettigrew;Dudley Dursley|dudley;Vernon Dursley|uncle vernon;Petunia Dursley|aunt petunia|petunia;Gilderoy Lockhart|lockhart;Tonks|nymphadora tonks;Kreacher;Filch|argus filch;Seamus Finnigan|seamus;Dean Thomas;Viktor Krum|krum;Fleur Delacour|fleur;Professor Quirrell|quirrell;Crabbe;Goyle;Lily Potter;James Potter;Percy Weasley|percy;Bill Weasley;Nagini;Fawkes;Buckbeak",
+    "Professor Sprout|sprout;Professor Flitwick|flitwick;Horace Slughorn|slughorn;Sybill Trelawney|trelawney;Lavender Brown|lavender;Rita Skeeter;Cornelius Fudge|fudge;Kingsley Shacklebolt|kingsley;Nearly Headless Nick;Peeves;Oliver Wood;Lee Jordan;Aragog;Griphook;Pansy Parkinson|pansy;Parvati Patil|parvati;Padma Patil|padma;Colin Creevey;Madam Pomfrey;Madam Hooch;Narcissa Malfoy|narcissa;Ollivander|garrick ollivander;Crookshanks;Fluffy;Charlie Weasley;Bloody Baron;Barty Crouch|barty crouch jr;Igor Karkaroff|karkaroff;Madame Maxime;Fang;Scabbers",
+    "Mundungus Fletcher|mundungus;Bathilda Bagshot;Xenophilius Lovegood;Aberforth Dumbledore|aberforth;Regulus Black;Fenrir Greyback|greyback;Rufus Scrimgeour;Grawp;Winky;Stan Shunpike;Aunt Marge|marge dursley;Marcus Flint;Blaise Zabini;Cormac McLaggen;Angelina Johnson;Katie Bell;Alicia Spinnet;Hannah Abbott;Ernie Macmillan;Justin Finch-Fletchley;Susan Bones;Mrs Norris;Mrs Figg|arabella figg;Nicolas Flamel;Gellert Grindelwald|grindelwald;Firenze;Bane;Ludo Bagman;Bertha Jorkins;Wilhelmina Grubbly-Plank;Errol;Pigwidgeon;Trevor;Norbert;Yaxley;Antonin Dolohov|dolohov;Professor Binns;Madam Rosmerta;Madam Pince;Dedalus Diggle"
+   ]
+  },
+  {
+   "t": "Get out of town",
+   "q": "Name a place in Yorkshire you could visit on a day out from Leeds.",
+   "a": [
+    "York;Harrogate;Whitby;Scarborough;Ilkley|ilkley moor",
+    "Sheffield;Bradford;Bolton Abbey;Skipton;Haworth;Flamingo Land;Hebden Bridge;Knaresborough;Malham|malham cove;Yorkshire Sculpture Park;Saltaire;Filey;Bridlington;Harewood House|harewood",
+    "Fountains Abbey;Brimham Rocks;Robin Hood's Bay;Huddersfield;Halifax;Wakefield;Ripon;Grassington;Settle;Ingleborough;Pen-y-ghent;Castle Howard;Yorkshire Wildlife Park;Xscape|xscape castleford;Magna;Eureka|eureka museum;Thirsk;Helmsley;Pickering;Goathland;Lightwater Valley;Hull;National Railway Museum;Jorvik|jorvik viking centre;Holmfirth;Yorkshire Dales;North York Moors;Beverley;Otley|otley chevin",
+    "Aysgarth Falls;Hawes;Ingleton|ingleton waterfalls;Gordale Scar;Janet's Foss;Whernside;Ribblehead Viaduct|ribblehead;Saltburn|saltburn by the sea;Staithes;Rievaulx Abbey|rievaulx;Pateley Bridge;Studley Royal;Shibden Hall;The Piece Hall|piece hall;National Coal Mining Museum;Standedge Tunnel;RHS Harlow Carr|harlow carr;Mother Shipton's Cave|mother shiptons;Stump Cross Caverns;Hornsea;Withernsea;Richmond;Malton;Spurn Point|spurn;Flamborough|flamborough head;Bempton Cliffs;Hardcastle Crags;Newby Hall;Roseberry Topping;Sutton Bank",
+    "Kilnsey|kilnsey park;Buttertubs Pass;Hardraw Force;Semerwater;How Stean Gorge;Hackfall Woods|hackfall;Runswick Bay;Ravenscar;Kirkham Priory;Byland Abbey;Mount Grace Priory;Nunnington Hall;East Riddlesden Hall;Nostell|nostell priory;Forbidden Corner|the forbidden corner;Jervaulx Abbey;Masham;Leyburn;Middleham|middleham castle;Hole of Horcum;Falling Foss;Kettlewell;Burnsall;Linton Falls;White Scar Cave"
+   ]
+  }
+ ]
+}
